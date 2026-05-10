@@ -12,14 +12,17 @@
   /* ---------- base ---------- */
   *, *::before, *::after { box-sizing: border-box; }
   :root {
-    --bg: #0b0b0d;
-    --bg-2: #131316;
-    --bg-3: #1a1a1e;
-    --ink: #ece9e2;
-    --ink-dim: #a8a59f;
-    --ink-mute: #6b6862;
-    --line: #2a2a2e;
-    --accent: #c9b896;
+    /* warm museum-archive palette · oil-painting blacks · antique gold */
+    --bg: #0a0907;
+    --bg-2: #100d09;
+    --bg-3: #15110c;
+    --ink: #e8dec8;
+    --ink-dim: #a89c82;
+    --ink-mute: #6b6253;
+    --line: #2a241c;
+    --line-warm: #3a2f22;
+    --accent: #c9a062;        /* antique gold */
+    --accent-deep: #9a7a45;   /* candlelit gold shadow */
     --accent-cool: #7a8a9a;
     --serif: 'Instrument Serif', 'Times New Roman', serif;
     --display: 'Instrument Serif', 'Times New Roman', serif;
@@ -29,10 +32,31 @@
   body {
     font-family: var(--sans);
     font-weight: 300;
-    line-height: 1.6;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    position: relative;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,160,98,0.05) 0%, transparent 60%),
+      var(--bg);
   }
+  /* paper grain · subtle film texture overlay */
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    pointer-events: none; z-index: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.78  0 0 0 0 0.62  0 0 0 0 0.38  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+    background-size: 240px 240px;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+  }
+  /* vignette · oil-painting edge darkening */
+  body::after {
+    content: ""; position: fixed; inset: 0;
+    pointer-events: none; z-index: 2;
+    background: radial-gradient(ellipse 130% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.55) 100%);
+  }
+  /* keep real content above overlays */
+  .nav, .hero, section, footer, header, main { position: relative; z-index: 3; }
   img { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
 
@@ -50,7 +74,7 @@
     border-bottom: 1px solid transparent;
   }
   .nav.scrolled {
-    background: rgba(11, 11, 13, 0.88);
+    background: rgba(10, 9, 7, 0.92);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
@@ -64,11 +88,15 @@
   .nav ul a { color: var(--ink-dim); transition: color 0.2s; }
   .nav ul a:hover { color: var(--ink); }
   .nav .play {
-    color: var(--bg); background: var(--ink);
-    padding: 9px 18px; letter-spacing: 0.2em;
-    transition: background 0.2s, color 0.2s;
+    color: var(--accent); background: transparent;
+    border: 1px solid var(--accent-deep);
+    padding: 8px 18px; letter-spacing: 0.28em;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
   }
-  .nav .play:hover { background: var(--accent); }
+  .nav .play:hover {
+    background: var(--accent); color: var(--bg);
+    border-color: var(--accent);
+  }
   @media (max-width: 720px) { .nav { padding: 14px 20px; } .nav ul { display: none; } }
 
   /* ---------- hero ---------- */
@@ -94,9 +122,43 @@
   }
   .hero::after {
     content: ""; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at center, transparent 0%, rgba(11,11,13,0.45) 60%, var(--bg) 100%);
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(10,9,7,0.55) 60%, var(--bg) 100%);
+    transition: opacity 0.6s ease;
+    pointer-events: none;
   }
-  .hero-inner { position: relative; z-index: 2; text-align: center; padding: 0 24px; max-width: 1100px; }
+  /* fade page chrome when the visitor hovers the trailer */
+  .hero:hover::after { opacity: 0.35; }
+  .hero:hover .hero-inner { opacity: 0.18; }
+  .hero:hover .scroll-cue { opacity: 0.25; }
+  .hero-inner {
+    position: relative; z-index: 2; text-align: center; padding: 0 24px; max-width: 1100px;
+    transition: opacity 0.6s ease;
+  }
+  .hero-inner:hover { opacity: 0.18; }
+
+  /* sound toggle (museum corner ornament) */
+  .hero-sound {
+    position: absolute; bottom: 32px; right: 32px; z-index: 4;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 16px;
+    background: rgba(10,9,7,0.5);
+    border: 1px solid var(--accent-deep);
+    color: var(--accent);
+    font-family: var(--sans); font-weight: 300;
+    text-transform: uppercase; letter-spacing: 0.32em;
+    font-size: 9px; cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background 0.3s, color 0.3s, border-color 0.3s, opacity 0.4s;
+  }
+  .hero-sound:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .hero-sound .ico { font-size: 12px; line-height: 1; letter-spacing: 0; }
+  .hero-sound .label-on  { display: inline; }
+  .hero-sound .label-off { display: none; }
+  .hero-sound.is-on .label-on  { display: none; }
+  .hero-sound.is-on .label-off { display: inline; }
+  @media (max-width: 720px) { .hero-sound { bottom: 22px; right: 18px; padding: 7px 12px; font-size: 8px; } }
+
   .hero .eyebrow {
     font-family: var(--sans); font-weight: 400;
     letter-spacing: 0.4em; text-transform: uppercase;
@@ -133,26 +195,33 @@
   section { position: relative; }
   .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
   .section-label {
-    font-family: var(--sans); font-weight: 400;
-    text-transform: uppercase; letter-spacing: 0.32em;
-    font-size: 10px; color: var(--ink-mute);
+    font-family: var(--sans); font-weight: 300;
+    text-transform: uppercase; letter-spacing: 0.42em;
+    font-size: 9px; color: var(--ink-mute);
     margin-bottom: 28px; display: block;
+  }
+  .section-label::before {
+    content: "·  "; color: var(--accent-deep);
   }
   .section-label::before {
     content: ""; display: inline-block; width: 28px; height: 1px;
     background: var(--ink-mute); vertical-align: middle; margin-right: 14px;
   }
   .chapter-tag {
-    font-family: var(--sans); font-weight: 400;
-    text-transform: uppercase; letter-spacing: 0.28em;
-    font-size: 10px; color: var(--accent);
+    font-family: var(--sans); font-weight: 300;
+    text-transform: uppercase; letter-spacing: 0.42em;
+    font-size: 9px; color: var(--accent-deep);
     display: block; margin-bottom: 14px;
   }
   .section-title {
     font-family: var(--serif); font-weight: 400;
-    font-size: clamp(40px, 5.8vw, 88px);
-    line-height: 1.04; letter-spacing: -0.01em;
+    font-size: clamp(38px, 5.4vw, 82px);
+    line-height: 1.06; letter-spacing: -0.005em;
     margin: 0 0 36px; color: var(--ink);
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
   }
   .section-title em { font-style: italic; color: var(--accent); }
   .lede-serif {
@@ -169,10 +238,18 @@
   .body-prose p strong { color: var(--ink); font-weight: 500; }
   .body-prose p em { font-family: var(--serif); font-style: italic; font-size: 1.05em; color: var(--ink); }
   .body-prose blockquote {
-    margin: 40px 0; padding: 0 0 0 28px;
-    border-left: 1px solid var(--accent);
-    font-family: var(--serif); font-style: italic; font-size: 24px;
+    margin: 48px 0; padding: 24px 0 24px 0;
+    border-top: 1px solid var(--accent-deep);
+    border-bottom: 1px solid var(--accent-deep);
+    border-left: none;
+    font-family: var(--serif); font-style: italic; font-size: 26px;
     line-height: 1.45; color: var(--ink); font-weight: 400;
+    text-align: center;
+  }
+  .body-prose blockquote::before {
+    content: "❦"; display: block; text-align: center;
+    color: var(--accent-deep); font-size: 14px;
+    font-style: normal; margin-bottom: 14px; opacity: 0.7;
   }
   .body-prose blockquote cite {
     display: block; margin-top: 16px;
@@ -371,7 +448,7 @@
     position: absolute; top: 10px; left: 12px;
     font-family: var(--sans); font-weight: 400;
     text-transform: uppercase; letter-spacing: 0.24em;
-    font-size: 9px; color: rgba(11,11,13,0.55);
+    font-size: 9px; color: rgba(10,9,7,0.55);
     background: rgba(246,243,236,0.85);
     padding: 4px 8px;
     pointer-events: none;
@@ -411,7 +488,7 @@
   /* ---------- closing / hope ---------- */
   .hope {
     padding: 200px 0;
-    background: linear-gradient(180deg, var(--bg) 0%, #08080a 100%);
+    background: linear-gradient(180deg, var(--bg) 0%, #070604 100%);
     text-align: center;
   }
   .hope .lines {
@@ -469,7 +546,7 @@
   /* ---------- final coda (we all need each other) ---------- */
   .coda {
     padding: 160px 0 180px;
-    background: linear-gradient(180deg, #08080a 0%, var(--bg) 100%);
+    background: linear-gradient(180deg, #070604 0%, var(--bg) 100%);
     text-align: center;
     border-top: 1px solid var(--line);
   }
@@ -497,7 +574,7 @@
   /* ---------- CTA ---------- */
   .cta {
     padding: 140px 0 160px; text-align: center;
-    background: #08080a; border-top: 1px solid var(--line);
+    background: #070604; border-top: 1px solid var(--line);
   }
   .cta h2 {
     font-family: var(--serif); font-weight: 400;
@@ -510,18 +587,18 @@
   .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
   .btn {
     font-family: var(--sans); font-weight: 400;
-    text-transform: uppercase; letter-spacing: 0.28em;
-    font-size: 11px; padding: 18px 34px;
-    border: 1px solid var(--ink-dim); color: var(--ink);
-    transition: all 0.25s ease; cursor: pointer; background: transparent;
+    text-transform: uppercase; letter-spacing: 0.34em;
+    font-size: 11px; padding: 18px 38px;
+    border: 1px solid var(--accent-deep); color: var(--accent);
+    transition: all 0.35s ease; cursor: pointer; background: transparent;
   }
-  .btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .btn:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .btn-primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--bg); }
 
   /* ---------- footer ---------- */
   footer {
-    padding: 60px 40px 40px; background: #060607;
+    padding: 60px 40px 40px; background: #050402;
     border-top: 1px solid var(--line); color: var(--ink-mute);
     font-family: var(--sans); text-transform: uppercase;
     letter-spacing: 0.22em; font-size: 10px; font-weight: 400;
@@ -550,7 +627,7 @@
   }
 
   /* ---------- stack table ---------- */
-  .stack { padding: 140px 0; background: #08080a; }
+  .stack { padding: 140px 0; background: #070604; }
   .stack-head { margin-bottom: 60px; }
   .stack table { width: 100%; border-collapse: collapse; }
   .stack tr { border-top: 1px solid var(--line); }
@@ -597,7 +674,7 @@
   .stage p { font-family: var(--sans); font-weight: 300; font-size: 13px; line-height: 1.7; color: var(--ink-dim); margin: 0; }
 
   /* ---------- references ---------- */
-  .refs { padding: 140px 0 100px; background: #08080a; border-top: 1px solid var(--line); }
+  .refs { padding: 140px 0 100px; background: #070604; border-top: 1px solid var(--line); }
   .refs-head { margin-bottom: 50px; }
   .refs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 56px; }
   @media (max-width: 720px) { .refs-grid { grid-template-columns: 1fr; } }
@@ -652,6 +729,16 @@
   }
   .figure figcaption em { font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: 0; color: var(--ink-dim); font-size: 13px; }
   .figure.tight { margin: 40px auto; }
+  /* archival plate — a white-ground diagram pinned onto the dark page */
+  .figure.plate img {
+    background: #f1e7d1;
+    border: 1px solid var(--accent-deep);
+    padding: 28px 32px;
+    box-shadow: 0 22px 60px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(201,160,98,0.18);
+    filter: sepia(0.08) saturate(0.92);
+  }
+  .figure.plate { padding: 0 56px; }
+  @media (max-width: 720px) { .figure.plate { padding: 0 18px; } .figure.plate img { padding: 14px 12px; } }
   .figure-pair {
     display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
     max-width: 1280px; margin: 80px auto; padding: 0 40px;
@@ -788,7 +875,7 @@
   }
 
   /* ---------- ethics (We Classify Too) ---------- */
-  .ethics { padding: 180px 0; background: #08080a; }
+  .ethics { padding: 180px 0; background: #070604; }
   .ethics-head { max-width: 880px; margin: 0 auto 60px; text-align: center; }
   .ethics .body-prose { margin: 0 auto; }
   .ethics .pull {
@@ -1032,7 +1119,7 @@
   }
 
   /* ---------- acknowledgments ---------- */
-  .ack { padding: 100px 0 80px; background: #060607; border-top: 1px solid var(--line); }
+  .ack { padding: 100px 0 80px; background: #050402; border-top: 1px solid var(--line); }
   .ack-inner { max-width: 760px; margin: 0 auto; text-align: center; padding: 0 40px; }
   .ack .ack-tag {
     font-family: var(--sans); font-weight: 400;
@@ -1092,6 +1179,11 @@
     </div>
   </div>
   <div class="scroll-cue">Scroll</div>
+  <button class="hero-sound" id="heroSound" type="button" aria-label="Toggle trailer sound">
+    <span class="ico" aria-hidden="true">♪</span>
+    <span class="label-on">Sound · Off</span>
+    <span class="label-off">Sound · On</span>
+  </button>
 </header>
 
 <!-- ========== 01 · THE VIOLENCE OF QUANTIFICATION ========== -->
@@ -1591,7 +1683,7 @@
     </div>
     <figure class="stat-headline reveal">
       <img src="asset/Pipelinecount.png" alt="Pipeline scale: 20 Python scripts, 10 SQL migrations, 6 corpora, 28 defenses" />
-      <figcaption>The runtime is approximately two minutes of player experience. It rests on a much larger offline body of work — roughly twenty Python pipeline scripts and ten-plus SQL migrations — that build the corpora, synthesize the codebook from clinical literature via RAG, label the choice library, embed the poem corpus, and validate the schema. <em>The thinness of the surface and the thickness of the engine are the same design decision, looked at from two sides.</em></figcaption>
+      <figcaption>The runtime the player experiences ranges from two minutes at its briefest to twenty at its longest. Beneath that surface sit more than twenty Python pipeline scripts and more than ten SQL migrations. This offline infrastructure builds the corpora the game depends on — the codebook, the choice library, the poem corpus, and the letter data. The codebook was read and revised by hand. The choices were not generated; they were written by a person. The poems were not scraped; they were curated. The runtime feels fast and atmospheric because the pipeline beneath it was made slowly, and on purpose. <em>The lightness of the surface is made possible by an invisible weight — and in some sense, that invisible weight is part of the work.</em></figcaption>
     </figure>
 
     <table>
@@ -1606,9 +1698,9 @@
       </tbody>
     </table>
 
-    <figure class="figure reveal" style="padding: 0;">
-      <img src="asset/offlinepipeline.png" alt="Offline pipeline diagram — corpora, embedding, classification, retrieval" />
-      <figcaption>Fig. 6.0 — <em>The offline pipeline.</em> Corpora are tagged, embedded, and indexed long before the player ever opens the door.</figcaption>
+    <figure class="figure plate reveal">
+      <img src="asset/twr_pipeline_bw_white.svg" alt="The White Room — runtime pipeline. Three lanes (Player · Processing · Storage) across four phases (Gameplay · Letter · Sealing · Card) feeding a final Talisman output, with theoretical foundations noted below." />
+      <figcaption>Fig. 6.0 — <em>The runtime pipeline.</em> Three lanes — <em>Player</em>, <em>Processing</em>, <em>Storage</em> — read across four phases: gameplay, letter, sealing, card. Each click is written into a labeled row before any prose is shown. Sonnet 4.5 handles per-room prompts; Opus 4.7 performs the session-end deep read; Flux Schnell renders the talisman image; the poem is retrieved by RAG against the curated corpus. The sealing phase is the only step that bypasses the model entirely — the player writes directly into the schema. <em>Everything the system knows about a session is reachable from this diagram.</em></figcaption>
     </figure>
 
     <p class="lede-serif" style="margin: 80px auto 24px; text-align: center;">Thirteen tables hold the system's memory.</p>
@@ -1981,6 +2073,31 @@
     window.addEventListener('keydown', onFirst, true);
     window.addEventListener('scroll', onFirst, { capture: true, passive: true });
     window.addEventListener('touchstart', onFirst, { capture: true, passive: true });
+  })();
+
+  // hero trailer · sound toggle button
+  (function () {
+    var btn = document.getElementById('heroSound');
+    var frame = document.getElementById('heroTrailer');
+    if (!btn || !frame) return;
+    var send = function (func, args) {
+      try {
+        frame.contentWindow.postMessage(
+          JSON.stringify({ event: 'command', func: func, args: args || [] }),
+          '*'
+        );
+      } catch (e) {}
+    };
+    btn.addEventListener('click', function () {
+      var isOn = btn.classList.toggle('is-on');
+      if (isOn) {
+        send('unMute');
+        send('setVolume', [100]);
+        send('playVideo');
+      } else {
+        send('mute');
+      }
+    });
   })();
 
   // click-and-drag horizontal scroll on the talisman deck
