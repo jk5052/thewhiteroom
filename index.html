@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The White Room — A Psychological Mirror</title>
+<meta name="description" content="The White Room is a single-session journaling RPG and computational tool for psychological reflection. A room as a mirror — not a diagnosis." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Work+Sans:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ---------- base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #0b0b0d;
+    --bg-2: #131316;
+    --bg-3: #1a1a1e;
+    --ink: #ece9e2;
+    --ink-dim: #a8a59f;
+    --ink-mute: #6b6862;
+    --line: #2a2a2e;
+    --accent: #c9b896;
+    --accent-cool: #7a8a9a;
+    --serif: 'Instrument Serif', 'Times New Roman', serif;
+    --display: 'Instrument Serif', 'Times New Roman', serif;
+    --sans: 'Work Sans', system-ui, sans-serif;
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 40px;
+    font-family: var(--sans);
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 11px;
+    transition: background 0.4s ease, border-color 0.4s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled {
+    background: rgba(11, 11, 13, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .brand {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 18px; letter-spacing: 0; text-transform: none;
+    color: var(--ink);
+  }
+  .nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { color: var(--ink-dim); transition: color 0.2s; }
+  .nav ul a:hover { color: var(--ink); }
+  .nav .play {
+    color: var(--bg); background: var(--ink);
+    padding: 9px 18px; letter-spacing: 0.2em;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav .play:hover { background: var(--accent); }
+  @media (max-width: 720px) { .nav { padding: 14px 20px; } .nav ul { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #000; }
+  .hero-media {
+    position: absolute; inset: 0;
+    background-image: url('asset/1image.jpg');
+    background-size: cover; background-position: center;
+    filter: brightness(0.45) contrast(1.05) saturate(0.85);
+    transform: scale(1.04);
+  }
+  .hero-video {
+    position: absolute; inset: 0; overflow: hidden;
+    pointer-events: none; z-index: 1;
+    filter: brightness(0.42) contrast(1.05) saturate(0.85);
+  }
+  .hero-video iframe {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw; height: 56.25vw;
+    min-height: 100vh; min-width: 177.78vh;
+    border: 0; pointer-events: none;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(11,11,13,0.45) 60%, var(--bg) 100%);
+  }
+  .hero-inner { position: relative; z-index: 2; text-align: center; padding: 0 24px; max-width: 1100px; }
+  .hero .eyebrow {
+    font-family: var(--sans); font-weight: 400;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    font-size: 11px; color: var(--ink-dim); margin-bottom: 32px;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(64px, 12vw, 188px);
+    line-height: 0.94; letter-spacing: -0.01em;
+    margin: 0; color: var(--ink);
+  }
+  .hero h1 .light { font-style: italic; color: var(--accent); }
+  .hero .lede {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(18px, 1.8vw, 26px); color: var(--ink-dim);
+    margin: 36px auto 0; max-width: 720px; line-height: 1.5;
+  }
+  .hero .meta {
+    margin-top: 60px; display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.22em;
+    font-size: 10px; color: var(--ink-mute);
+  }
+  .hero .meta span { color: var(--ink-dim); }
+  .hero .scroll-cue {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    font-family: var(--sans); letter-spacing: 0.4em; font-size: 10px;
+    color: var(--ink-mute); text-transform: uppercase;
+    animation: cue 2.4s ease-in-out infinite;
+  }
+  @keyframes cue { 0%,100% { opacity: 0.35; transform: translate(-50%, 0); } 50% { opacity: 1; transform: translate(-50%, 6px); } }
+
+  /* ---------- generic section ---------- */
+  section { position: relative; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+  .section-label {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.32em;
+    font-size: 10px; color: var(--ink-mute);
+    margin-bottom: 28px; display: block;
+  }
+  .section-label::before {
+    content: ""; display: inline-block; width: 28px; height: 1px;
+    background: var(--ink-mute); vertical-align: middle; margin-right: 14px;
+  }
+  .chapter-tag {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.28em;
+    font-size: 10px; color: var(--accent);
+    display: block; margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(40px, 5.8vw, 88px);
+    line-height: 1.04; letter-spacing: -0.01em;
+    margin: 0 0 36px; color: var(--ink);
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .lede-serif {
+    font-family: var(--serif); font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.45; color: var(--ink); font-weight: 400;
+    max-width: 820px;
+  }
+  .body-prose { max-width: 720px; }
+  .body-prose p {
+    font-family: var(--sans); font-size: 16px; line-height: 1.75;
+    color: var(--ink-dim); font-weight: 300; margin: 0 0 1.3em;
+    letter-spacing: 0.005em;
+  }
+  .body-prose p strong { color: var(--ink); font-weight: 500; }
+  .body-prose p em { font-family: var(--serif); font-style: italic; font-size: 1.05em; color: var(--ink); }
+  .body-prose blockquote {
+    margin: 40px 0; padding: 0 0 0 28px;
+    border-left: 1px solid var(--accent);
+    font-family: var(--serif); font-style: italic; font-size: 24px;
+    line-height: 1.45; color: var(--ink); font-weight: 400;
+  }
+  .body-prose blockquote cite {
+    display: block; margin-top: 16px;
+    font-family: var(--sans); font-style: normal; font-weight: 400;
+    font-size: 10px; letter-spacing: 0.3em; color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+
+  /* ---------- intro / opening ---------- */
+  .opening { padding: 160px 0 140px; background: var(--bg); }
+  .opening .grid {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start;
+  }
+  @media (max-width: 900px) { .opening .grid { grid-template-columns: 1fr; gap: 40px; } }
+
+  /* ---------- manifesto ---------- */
+  .manifesto {
+    padding: 180px 0;
+    background: linear-gradient(180deg, var(--bg) 0%, #0e0e10 50%, var(--bg) 100%);
+    text-align: center;
+  }
+  .manifesto .section-title { margin-left: auto; margin-right: auto; }
+  .manifesto .lines {
+    font-family: var(--serif); font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.55; color: var(--ink-dim); font-weight: 400;
+    max-width: 860px; margin: 0 auto;
+  }
+  .manifesto .lines p { margin: 0 0 1.4em; }
+  .manifesto .lines .strong { color: var(--ink); font-style: italic; }
+  .manifesto .pull {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1.25; color: var(--accent);
+    max-width: 980px; margin: 80px auto;
+  }
+
+  /* ---------- bleed image ---------- */
+  .bleed { width: 100%; }
+  .bleed img { width: 100%; height: auto; display: block; }
+  .bleed.tall { max-height: 80vh; overflow: hidden; }
+  .bleed.tall img { width: 100%; height: 80vh; object-fit: cover; }
+  .bleed-cap {
+    text-align: center; padding: 20px 24px 0;
+    font-family: var(--sans); text-transform: uppercase;
+    letter-spacing: 0.32em; font-size: 10px; color: var(--ink-mute);
+  }
+
+  /* ---------- five rooms (CHARACTERS analogue) ---------- */
+  .rooms { padding: 160px 0; background: var(--bg-2); }
+  .rooms-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 60px; flex-wrap: wrap; gap: 24px; }
+  .rooms-head p { font-family: var(--sans); font-size: 15px; line-height: 1.7; color: var(--ink-dim); max-width: 520px; margin: 0; font-weight: 300; }
+  .rooms-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  }
+  @media (max-width: 1080px) { .rooms-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { .rooms-grid { grid-template-columns: 1fr; } }
+  .room {
+    position: relative; aspect-ratio: 3 / 4.6; overflow: hidden;
+    background: #000; cursor: pointer;
+  }
+  .room img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.7) saturate(0.85);
+    transition: transform 0.8s ease, filter 0.4s ease;
+  }
+  .room:hover img { transform: scale(1.05); filter: brightness(0.9) saturate(1); }
+  .room::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.85) 100%);
+    pointer-events: none;
+  }
+  .room-info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 22px 20px; }
+  .room-info .num {
+    font-family: var(--sans); font-weight: 400;
+    font-size: 10px; letter-spacing: 0.3em;
+    color: var(--ink-mute); text-transform: uppercase;
+  }
+  .room-info .name {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 26px; color: var(--ink); margin-top: 8px; line-height: 1.1;
+  }
+  .room-info .desc {
+    font-family: var(--sans); font-size: 12px; line-height: 1.55;
+    color: var(--ink-dim); font-weight: 300;
+    margin-top: 10px; opacity: 0; transform: translateY(8px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .room:hover .room-info .desc { opacity: 1; transform: translateY(0); }
+
+  /* ---------- method (three streams) ---------- */
+  .method { padding: 180px 0; background: var(--bg); }
+  .method .head { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; margin-bottom: 80px; }
+  @media (max-width: 900px) { .method .head { grid-template-columns: 1fr; } }
+  .streams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  @media (max-width: 900px) { .streams { grid-template-columns: 1fr; } }
+  .stream { background: var(--bg-2); padding: 36px 32px; border-top: 1px solid var(--line); }
+  .stream .num {
+    font-family: var(--sans); font-weight: 400;
+    font-size: 10px; letter-spacing: 0.3em;
+    color: var(--accent); text-transform: uppercase;
+  }
+  .stream h3 {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 32px; line-height: 1.15;
+    margin: 12px 0 18px;
+  }
+  .stream p { font-family: var(--sans); font-weight: 300; font-size: 15px; line-height: 1.7; color: var(--ink-dim); margin: 0; }
+  .method-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 4px; }
+  .method-strip img { width: 100%; height: 320px; object-fit: cover; filter: brightness(0.85) saturate(0.9); }
+  @media (max-width: 900px) { .method-strip { grid-template-columns: 1fr; } .method-strip img { height: 240px; } }
+
+  /* ---------- cards ---------- */
+  .cards { padding: 160px 0; background: var(--bg-2); overflow: hidden; }
+  .cards-head { text-align: center; margin-bottom: 80px; }
+  .cards-head p { font-family: var(--serif); font-size: 22px; color: var(--ink-dim); max-width: 640px; margin: 0 auto; line-height: 1.5; }
+  .cards-rail {
+    display: flex; gap: 24px; padding: 0 40px 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  }
+  .cards-rail::-webkit-scrollbar { height: 6px; }
+  .cards-rail::-webkit-scrollbar-thumb { background: var(--line); }
+  .card-tile {
+    flex: 0 0 auto; width: 320px; scroll-snap-align: center;
+    background: #000; aspect-ratio: 3/4; overflow: hidden;
+    transition: transform 0.5s ease;
+  }
+  .card-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+  .card-tile:hover { transform: translateY(-6px); }
+  .card-tile:hover img { transform: scale(1.04); }
+
+  /* ---------- the deck (20 talisman cards · interactive rail) ---------- */
+  .deck-block {
+    margin: 70px 0 20px;
+    padding: 70px 0 80px;
+    background: linear-gradient(180deg, transparent 0%, rgba(201,184,150,0.03) 50%, transparent 100%);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .deck-head {
+    max-width: 1180px; margin: 0 auto 36px;
+    padding: 0 40px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 32px;
+  }
+  @media (max-width: 720px) { .deck-head { flex-direction: column; align-items: flex-start; } }
+  .deck-head .deck-title {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.1; color: var(--ink); margin: 0;
+  }
+  .deck-head .deck-title em { color: var(--accent); }
+  .deck-head .deck-meta {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.28em;
+    font-size: 10px; color: var(--ink-mute);
+    text-align: right; line-height: 1.8;
+  }
+  @media (max-width: 720px) { .deck-head .deck-meta { text-align: left; } }
+  .deck-head .deck-meta strong { color: var(--accent); font-weight: 400; }
+
+  .deck-rail {
+    display: flex; gap: 18px;
+    padding: 30px 40px 40px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+    cursor: grab;
+  }
+  .deck-rail:active { cursor: grabbing; }
+  .deck-rail::-webkit-scrollbar { height: 4px; }
+  .deck-rail::-webkit-scrollbar-thumb { background: var(--line); }
+
+  .deck-card {
+    flex: 0 0 auto; width: 240px; aspect-ratio: 3/4;
+    scroll-snap-align: center;
+    position: relative;
+    background: #f6f3ec;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transform-origin: center bottom;
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 0.55s ease,
+                filter 0.55s ease;
+    will-change: transform;
+  }
+  /* alternating fan tilt */
+  .deck-card:nth-child(odd)  { transform: translateY(6px) rotate(-1.2deg); }
+  .deck-card:nth-child(even) { transform: translateY(0)   rotate(1.2deg); }
+  .deck-card img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.8s ease;
+  }
+  .deck-card .deck-num {
+    position: absolute; top: 10px; left: 12px;
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.24em;
+    font-size: 9px; color: rgba(11,11,13,0.55);
+    background: rgba(246,243,236,0.85);
+    padding: 4px 8px;
+    pointer-events: none;
+  }
+  .deck-card:hover {
+    transform: translateY(-18px) rotate(0deg) scale(1.04);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.7), 0 0 0 1px var(--accent);
+    z-index: 5;
+    filter: none;
+  }
+  .deck-card:hover img { transform: scale(1.06); }
+  .deck-rail:hover .deck-card:not(:hover) { filter: brightness(0.55) saturate(0.7); }
+
+  .deck-foot {
+    max-width: 1180px; margin: 0 auto;
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .deck-foot .deck-hint {
+    font-family: var(--sans); font-weight: 300;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .deck-foot .deck-hint em {
+    font-family: var(--serif); font-style: italic;
+    text-transform: none; letter-spacing: 0;
+    color: var(--ink-dim); font-size: 14px; margin-left: 10px;
+  }
+
+  /* ---------- letters / community ---------- */
+  .letters { padding: 180px 0; background: var(--bg); }
+  .letters .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; }
+  @media (max-width: 900px) { .letters .grid { grid-template-columns: 1fr; gap: 48px; } }
+  .letters-media { aspect-ratio: 3/4; background: #000; overflow: hidden; }
+  .letters-media img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- closing / hope ---------- */
+  .hope {
+    padding: 200px 0;
+    background: linear-gradient(180deg, var(--bg) 0%, #08080a 100%);
+    text-align: center;
+  }
+  .hope .lines {
+    font-family: var(--serif); font-size: clamp(24px, 2.8vw, 34px);
+    line-height: 1.5; color: var(--ink-dim); font-weight: 400;
+    max-width: 860px; margin: 60px auto 0;
+  }
+  .hope .lines p { margin: 0 0 1.3em; }
+  /* ---------- pop-up opportunities (physical exhibition coda) ---------- */
+  .popup {
+    padding: 180px 0 160px;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .popup-head { max-width: 820px; margin: 0 auto 60px; text-align: center; }
+  .popup-media-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    max-width: 1280px; margin: 0 auto 60px;
+  }
+  @media (max-width: 800px) { .popup-media-row { grid-template-columns: 1fr; gap: 14px; } }
+  .popup-media {
+    background: #050507; border: 1px solid var(--line);
+    overflow: hidden; aspect-ratio: 16/9; margin: 0;
+  }
+  .popup-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .popup-media figcaption {
+    display: block; padding: 10px 14px;
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.24em;
+    font-size: 10px; color: var(--ink-mute);
+    border-top: 1px solid var(--line);
+  }
+  .popup-body {
+    max-width: 820px; margin: 0 auto;
+  }
+  .popup-body.body-prose { max-width: 820px; }
+  .popup-list {
+    list-style: none; padding: 0; margin: 30px 0 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--line);
+  }
+  @media (max-width: 600px) { .popup-list { grid-template-columns: 1fr; } }
+  .popup-list li {
+    background: var(--bg); padding: 22px 24px;
+    font-family: var(--sans); font-weight: 300;
+    font-size: 13px; line-height: 1.7; color: var(--ink-dim);
+  }
+  .popup-list li strong {
+    display: block; font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.24em;
+    font-size: 10px; color: var(--accent); margin-bottom: 8px;
+  }
+
+  /* ---------- final coda (we all need each other) ---------- */
+  .coda {
+    padding: 160px 0 180px;
+    background: linear-gradient(180deg, #08080a 0%, var(--bg) 100%);
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+  .coda .coda-line {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height: 1.1; letter-spacing: -0.01em;
+    color: var(--ink); margin: 0 auto;
+    max-width: 1100px;
+  }
+  .coda .coda-line em { color: var(--accent); }
+  .coda .coda-meta {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.32em;
+    font-size: 11px; color: var(--ink-mute);
+    margin-top: 36px;
+  }
+
+  .hope .signoff {
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(28px, 3.2vw, 44px); color: var(--ink);
+    margin-top: 80px; line-height: 1.3;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    padding: 140px 0 160px; text-align: center;
+    background: #08080a; border-top: 1px solid var(--line);
+  }
+  .cta h2 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(56px, 8vw, 112px);
+    line-height: 1.04; letter-spacing: -0.01em;
+    margin: 0 0 22px;
+  }
+  .cta h2 em { font-style: italic; color: var(--accent); }
+  .cta p { font-family: var(--serif); font-size: 22px; color: var(--ink-dim); margin: 0 auto 48px; max-width: 600px; line-height: 1.5; }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.28em;
+    font-size: 11px; padding: 18px 34px;
+    border: 1px solid var(--ink-dim); color: var(--ink);
+    transition: all 0.25s ease; cursor: pointer; background: transparent;
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+  /* ---------- footer ---------- */
+  footer {
+    padding: 60px 40px 40px; background: #060607;
+    border-top: 1px solid var(--line); color: var(--ink-mute);
+    font-family: var(--sans); text-transform: uppercase;
+    letter-spacing: 0.22em; font-size: 10px; font-weight: 400;
+  }
+  footer .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; max-width: 1280px; margin: 0 auto; }
+  footer a:hover { color: var(--ink); }
+
+  /* ---------- research questions ---------- */
+  .rqs { padding: 160px 0; background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .rqs-head { margin-bottom: 80px; max-width: 800px; }
+  .rqs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  @media (max-width: 900px) { .rqs-grid { grid-template-columns: 1fr; } }
+  .rq { background: var(--bg-2); padding: 48px 36px 40px; }
+  .rq .rq-num {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 56px; line-height: 1; color: var(--accent);
+    margin-bottom: 20px; display: block;
+  }
+  .rq .rq-q {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 22px; line-height: 1.35; color: var(--ink); margin: 0 0 18px;
+  }
+  .rq .rq-body {
+    font-family: var(--sans); font-weight: 300; font-size: 14px;
+    line-height: 1.7; color: var(--ink-dim); margin: 0;
+  }
+
+  /* ---------- stack table ---------- */
+  .stack { padding: 140px 0; background: #08080a; }
+  .stack-head { margin-bottom: 60px; }
+  .stack table { width: 100%; border-collapse: collapse; }
+  .stack tr { border-top: 1px solid var(--line); }
+  .stack tr:last-child { border-bottom: 1px solid var(--line); }
+  .stack td { padding: 22px 16px; vertical-align: top; }
+  .stack td:first-child {
+    font-family: var(--sans); font-weight: 400; text-transform: uppercase;
+    letter-spacing: 0.22em; font-size: 11px; color: var(--ink-mute);
+    width: 22%;
+  }
+  .stack td:nth-child(2) {
+    font-family: var(--serif); font-style: italic; font-size: 22px;
+    color: var(--ink); width: 36%; line-height: 1.3;
+  }
+  .stack td:last-child {
+    font-family: var(--sans); font-weight: 300; font-size: 14px;
+    line-height: 1.65; color: var(--ink-dim);
+  }
+  @media (max-width: 720px) {
+    .stack table, .stack tbody, .stack tr, .stack td { display: block; width: 100%; }
+    .stack tr { padding: 18px 0; }
+    .stack td { padding: 4px 0; }
+  }
+
+  /* ---------- spiral / four stage ---------- */
+  .spiral { padding: 160px 0; background: var(--bg); }
+  .spiral-head { margin-bottom: 80px; max-width: 760px; }
+  .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  @media (max-width: 900px) { .stages { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .stages { grid-template-columns: 1fr; } }
+  .stage {
+    background: var(--bg-2); padding: 40px 28px 36px;
+    border-top: 1px solid var(--accent);
+    position: relative;
+  }
+  .stage .stage-num {
+    font-family: var(--serif); font-style: italic; font-size: 14px;
+    color: var(--accent); letter-spacing: 0.05em;
+  }
+  .stage .stage-name {
+    font-family: var(--serif); font-weight: 400; font-size: 26px;
+    margin: 14px 0 14px; line-height: 1.2; color: var(--ink);
+  }
+  .stage p { font-family: var(--sans); font-weight: 300; font-size: 13px; line-height: 1.7; color: var(--ink-dim); margin: 0; }
+
+  /* ---------- references ---------- */
+  .refs { padding: 140px 0 100px; background: #08080a; border-top: 1px solid var(--line); }
+  .refs-head { margin-bottom: 50px; }
+  .refs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 56px; }
+  @media (max-width: 720px) { .refs-grid { grid-template-columns: 1fr; } }
+  .refs-grid li {
+    font-family: var(--sans); font-weight: 300;
+    font-size: 13px; line-height: 1.6; color: var(--ink-dim);
+    list-style: none; padding-left: 0;
+    border-bottom: 1px dotted var(--line); padding-bottom: 12px;
+  }
+  .refs-grid li em { font-family: var(--serif); font-style: italic; color: var(--ink); font-size: 1.05em; }
+
+  /* ---------- pull / kicker ---------- */
+  .kicker {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(28px, 3.4vw, 44px); line-height: 1.3;
+    color: var(--accent); max-width: 980px; margin: 0 0 60px;
+  }
+
+  /* ---------- weather words (han / jeong / liget) ---------- */
+  .weather { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 60px 0; }
+  @media (max-width: 720px) { .weather { grid-template-columns: 1fr; } }
+  .weather-word {
+    background: var(--bg-2); padding: 36px 28px;
+    border-left: 1px solid var(--accent);
+  }
+  .weather-word .glyph {
+    font-family: var(--serif); font-weight: 400; font-size: 56px;
+    color: var(--accent); line-height: 1; letter-spacing: 0;
+  }
+  .weather-word .name {
+    font-family: var(--serif); font-style: italic; font-size: 18px;
+    color: var(--ink); margin: 14px 0 10px;
+  }
+  .weather-word p {
+    font-family: var(--sans); font-weight: 300; font-size: 13px;
+    line-height: 1.7; color: var(--ink-dim); margin: 0;
+  }
+
+  /* ---------- figures (diagrams) ---------- */
+  .figure {
+    max-width: 1180px; margin: 80px auto; padding: 0 40px;
+  }
+  .figure img {
+    width: 100%; height: auto; display: block;
+    background: #050507; border: 1px solid var(--line);
+  }
+  .figure figcaption {
+    margin-top: 18px; text-align: center;
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.28em;
+    font-size: 10px; color: var(--ink-mute);
+  }
+  .figure figcaption em { font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: 0; color: var(--ink-dim); font-size: 13px; }
+  .figure.tight { margin: 40px auto; }
+  .figure-pair {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    max-width: 1280px; margin: 80px auto; padding: 0 40px;
+  }
+  @media (max-width: 820px) { .figure-pair { grid-template-columns: 1fr; } }
+  .figure-pair figure { margin: 0; }
+  .figure-pair img {
+    width: 100%; height: auto; display: block;
+    background: #050507; border: 1px solid var(--line);
+  }
+  .figure-pair figcaption {
+    margin-top: 14px; text-align: center;
+    font-family: var(--sans); text-transform: uppercase;
+    letter-spacing: 0.28em; font-size: 10px; color: var(--ink-mute);
+  }
+  .stat-headline {
+    text-align: center; margin: 60px auto 30px; max-width: 900px; padding: 0 40px;
+  }
+  .stat-headline img {
+    width: 100%; max-width: 720px; height: auto; margin: 0 auto;
+    display: block; filter: brightness(1.05);
+  }
+  .stat-headline figcaption {
+    margin-top: 22px;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(18px, 1.8vw, 22px);
+    color: var(--ink-dim); line-height: 1.5;
+  }
+
+  /* ---------- contrast table (Existing vs Reflective Play) ---------- */
+  .contrast { padding: 140px 0; background: var(--bg); border-top: 1px solid var(--line); }
+  .contrast-head { max-width: 760px; margin: 0 auto 70px; text-align: center; }
+  .contrast-rows { max-width: 1080px; margin: 0 auto; }
+  .contrast-row {
+    display: grid; grid-template-columns: 1fr 80px 1fr;
+    align-items: center; padding: 36px 0;
+    border-top: 1px solid var(--line);
+  }
+  .contrast-row:last-child { border-bottom: 1px solid var(--line); }
+  @media (max-width: 720px) { .contrast-row { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; } }
+  .contrast-row .from {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.6vw, 48px);
+    color: var(--ink-mute); text-align: right;
+  }
+  .contrast-row .arrow {
+    font-family: var(--serif); font-style: italic; font-size: 22px;
+    color: var(--accent); text-align: center;
+  }
+  .contrast-row .to {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(28px, 3.6vw, 48px); color: var(--ink);
+  }
+  @media (max-width: 720px) {
+    .contrast-row .from, .contrast-row .to { text-align: left; font-size: 28px; }
+    .contrast-row .arrow { text-align: left; }
+  }
+
+  /* ---------- three commitments ---------- */
+  .commitments { padding: 160px 0; background: var(--bg-2); }
+  .commitments-head { max-width: 800px; margin: 0 auto 70px; text-align: center; }
+  .commitments-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  @media (max-width: 900px) { .commitments-grid { grid-template-columns: 1fr; } }
+  .commit {
+    background: var(--bg); padding: 48px 36px;
+    border-top: 1px solid var(--accent);
+  }
+  .commit .num {
+    font-family: var(--serif); font-style: italic; font-size: 14px;
+    color: var(--accent); letter-spacing: 0.05em;
+  }
+  .commit h3 {
+    font-family: var(--serif); font-weight: 400; font-size: 30px;
+    margin: 14px 0 18px; line-height: 1.2; color: var(--ink);
+  }
+  .commit h3 em { font-style: italic; color: var(--accent); }
+  .commit p {
+    font-family: var(--sans); font-weight: 300; font-size: 14px;
+    line-height: 1.75; color: var(--ink-dim); margin: 0;
+  }
+
+  /* ---------- four approaches (Reflective Play) ---------- */
+  .approaches { padding: 160px 0; background: var(--bg); }
+  .approaches-head { max-width: 820px; margin: 0 auto 60px; text-align: center; }
+  .approaches-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; max-width: 1080px; margin: 0 auto 60px; }
+  @media (max-width: 720px) { .approaches-grid { grid-template-columns: 1fr; } }
+  .approach { background: var(--bg-2); padding: 40px 32px; border-left: 1px solid var(--accent); }
+  .approach .approach-tag {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.28em;
+    font-size: 10px; color: var(--accent);
+  }
+  .approach h3 {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 26px; margin: 12px 0 16px; color: var(--ink); line-height: 1.25;
+  }
+  .approach p {
+    font-family: var(--sans); font-weight: 300; font-size: 14px;
+    line-height: 1.7; color: var(--ink-dim); margin: 0;
+  }
+  .approaches-converge {
+    text-align: center; max-width: 760px; margin: 0 auto;
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(22px, 2.6vw, 32px); line-height: 1.5; color: var(--accent);
+  }
+
+  /* ---------- seven phases table ---------- */
+  .phases-table {
+    max-width: 1180px; margin: 60px auto 0; padding: 0 40px;
+    overflow-x: auto;
+  }
+  .phases-table table { width: 100%; border-collapse: collapse; min-width: 720px; }
+  .phases-table tr { border-top: 1px solid var(--line); }
+  .phases-table tr:last-child { border-bottom: 1px solid var(--line); }
+  .phases-table thead tr { border-top: none; }
+  .phases-table th {
+    text-align: left; padding: 14px 16px;
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.28em;
+    font-size: 10px; color: var(--ink-mute);
+  }
+  .phases-table td { padding: 18px 16px; vertical-align: top; }
+  .phases-table td:nth-child(1) {
+    font-family: var(--serif); font-style: italic; font-size: 24px;
+    color: var(--accent); width: 60px;
+  }
+  .phases-table td:nth-child(2) {
+    font-family: var(--serif); font-style: italic; font-size: 20px;
+    color: var(--ink); width: 22%;
+  }
+  .phases-table td:nth-child(3),
+  .phases-table td:nth-child(4) {
+    font-family: var(--sans); font-weight: 300; font-size: 14px;
+    line-height: 1.65; color: var(--ink-dim);
+  }
+
+  /* ---------- ethics (We Classify Too) ---------- */
+  .ethics { padding: 180px 0; background: #08080a; }
+  .ethics-head { max-width: 880px; margin: 0 auto 60px; text-align: center; }
+  .ethics .body-prose { margin: 0 auto; }
+  .ethics .pull {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(32px, 4vw, 56px); line-height: 1.25;
+    color: var(--accent); text-align: center;
+    max-width: 980px; margin: 80px auto;
+  }
+  .ethics .sub {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.32em;
+    font-size: 11px; color: var(--accent);
+    margin: 50px 0 18px; display: block;
+  }
+
+  /* ---------- open questions ---------- */
+  .openq { padding: 160px 0; background: var(--bg); border-top: 1px solid var(--line); }
+  .openq-head { max-width: 820px; margin: 0 auto 60px; text-align: center; }
+  .openq-list { max-width: 980px; margin: 0 auto; counter-reset: oq; }
+  .openq-item {
+    border-top: 1px solid var(--line); padding: 36px 0;
+    display: grid; grid-template-columns: 80px 1fr; gap: 30px; align-items: start;
+  }
+  .openq-item:last-child { border-bottom: 1px solid var(--line); }
+  @media (max-width: 720px) { .openq-item { grid-template-columns: 1fr; gap: 12px; } }
+  .openq-item .oq-num {
+    font-family: var(--serif); font-style: italic; font-size: 36px;
+    color: var(--accent); line-height: 1;
+  }
+  .openq-item h3 {
+    font-family: var(--serif); font-weight: 400; font-size: 24px;
+    color: var(--ink); margin: 0 0 12px; line-height: 1.3;
+  }
+  .openq-item p {
+    font-family: var(--sans); font-weight: 300; font-size: 14px;
+    line-height: 1.75; color: var(--ink-dim); margin: 0;
+  }
+
+  /* ---------- vaillant 4 levels ---------- */
+  .vaillant { max-width: 1180px; margin: 80px auto 0; padding: 0 40px; }
+  .vaillant table { width: 100%; border-collapse: collapse; }
+  .vaillant tr { border-top: 1px solid var(--line); }
+  .vaillant tr:last-child { border-bottom: 1px solid var(--line); }
+  .vaillant td { padding: 22px 16px; vertical-align: top; }
+  .vaillant td:first-child {
+    font-family: var(--sans); font-weight: 400; text-transform: uppercase;
+    letter-spacing: 0.28em; font-size: 11px; color: var(--accent);
+    width: 22%;
+  }
+  .vaillant td:last-child {
+    font-family: var(--serif); font-style: italic; font-size: 18px;
+    color: var(--ink-dim); line-height: 1.5;
+  }
+
+  /* ---------- match steps (4-step) ---------- */
+  .match-steps {
+    max-width: 1080px; margin: 50px auto 0; padding: 0 40px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  }
+  @media (max-width: 720px) { .match-steps { grid-template-columns: 1fr 1fr; } }
+  .match-step { background: var(--bg-2); padding: 28px 22px; border-top: 1px solid var(--accent); }
+  .match-step .ms-num {
+    font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--accent);
+  }
+  .match-step h4 {
+    font-family: var(--serif); font-weight: 400; font-size: 22px;
+    margin: 8px 0 10px; color: var(--ink);
+  }
+  .match-step p {
+    font-family: var(--sans); font-weight: 300; font-size: 13px;
+    line-height: 1.65; color: var(--ink-dim); margin: 0;
+  }
+
+  /* ---------- case study (one letter, faithfully reproduced) ---------- */
+  .case-study {
+    max-width: 1080px; margin: 80px auto 0; padding: 56px 56px;
+    background: linear-gradient(180deg, #0e0e10, var(--bg));
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 720px) { .case-study { padding: 36px 24px; } }
+  .case-study .cs-tag {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.32em;
+    font-size: 10px; color: var(--accent); display: block; margin-bottom: 14px;
+  }
+  .case-study h3 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.2; color: var(--ink); margin: 0 0 30px;
+  }
+  .case-study h3 em { font-style: italic; color: var(--accent); }
+  .case-study .cs-meta { display: grid; grid-template-columns: 140px 1fr; gap: 12px 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .case-study .cs-meta:last-of-type { border-bottom: 1px solid var(--line); margin-bottom: 30px; }
+  @media (max-width: 600px) { .case-study .cs-meta { grid-template-columns: 1fr; gap: 4px; } }
+  .case-study .cs-meta dt {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.24em;
+    font-size: 10px; color: var(--ink-mute);
+  }
+  .case-study .cs-meta dd {
+    font-family: var(--serif); font-style: italic; font-size: 18px;
+    color: var(--ink); margin: 0; line-height: 1.4;
+  }
+  .case-study .cs-poem {
+    font-family: var(--serif); font-style: italic; font-size: 17px;
+    line-height: 1.7; color: var(--ink-dim);
+    padding: 28px 0 12px;
+  }
+
+  /* ---------- schema (13 tables) ---------- */
+  .schema-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    max-width: 1080px; margin: 60px auto 0;
+  }
+  @media (max-width: 720px) { .schema-grid { grid-template-columns: 1fr 1fr; } }
+  .schema-cell {
+    background: var(--bg-2); padding: 18px 16px;
+    font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 12px; color: var(--accent); letter-spacing: 0.02em;
+    border-left: 1px solid var(--line);
+  }
+  .schema-cell .schema-note {
+    display: block; font-family: var(--sans); font-weight: 300;
+    text-transform: none; letter-spacing: 0;
+    font-size: 11px; color: var(--ink-mute); margin-top: 6px;
+  }
+
+  /* ---------- aside (guide, oracle, abyss, two-bodies, pop-up) ---------- */
+  .aside {
+    max-width: 980px; margin: 60px auto;
+    padding: 36px 40px; background: var(--bg-2);
+    border-left: 2px solid var(--accent);
+  }
+  @media (max-width: 600px) { .aside { padding: 28px 24px; } }
+  .aside .aside-tag {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.32em;
+    font-size: 10px; color: var(--accent); display: block; margin-bottom: 14px;
+  }
+  .aside h3 {
+    font-family: var(--serif); font-weight: 400; font-size: 24px;
+    color: var(--ink); margin: 0 0 14px; line-height: 1.3;
+  }
+  .aside h3 em { font-style: italic; color: var(--accent); }
+  .aside p {
+    font-family: var(--sans); font-weight: 300; font-size: 14px;
+    line-height: 1.75; color: var(--ink-dim); margin: 0 0 0.8em;
+  }
+  .aside p em { font-family: var(--serif); font-style: italic; color: var(--ink); font-size: 1.05em; }
+  .aside p:last-child { margin-bottom: 0; }
+
+  /* ---------- precedents (projection · single verb · products) ---------- */
+  .precedents { padding: 180px 0; background: var(--bg-2); border-top: 1px solid var(--line); }
+  .precedents-head { max-width: 820px; margin: 0 auto 60px; text-align: center; }
+  .precedents .sub {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.32em;
+    font-size: 11px; color: var(--accent);
+    margin: 100px 0 24px; display: block; text-align: center;
+  }
+  .projection-grid {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px;
+    align-items: center; max-width: 1180px; margin: 0 auto;
+  }
+  @media (max-width: 900px) { .projection-grid { grid-template-columns: 1fr; gap: 36px; } }
+  .projection-grid figure { margin: 0; }
+  .projection-grid figure img {
+    width: 100%; height: auto; display: block;
+    background: #050507; border: 1px solid var(--line);
+  }
+  .projection-grid figcaption {
+    margin-top: 14px;
+    font-family: var(--sans); text-transform: uppercase;
+    letter-spacing: 0.28em; font-size: 10px; color: var(--ink-mute);
+  }
+  .projection-grid .body-prose { max-width: none; }
+
+  .verb-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    max-width: 1180px; margin: 0 auto;
+  }
+  @media (max-width: 820px) { .verb-grid { grid-template-columns: 1fr; } }
+  .verb-card {
+    background: var(--bg); padding: 56px 36px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+  }
+  .verb-card.us { border-top: 1px solid var(--accent); background: linear-gradient(180deg, var(--bg) 0%, #0e0e10 100%); }
+  .verb-card .game {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.28em;
+    font-size: 11px; color: var(--ink-mute);
+  }
+  .verb-card .verb {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 1; letter-spacing: -0.01em;
+    color: var(--ink); margin: 22px 0 18px;
+  }
+  .verb-card.us .verb { color: var(--accent); font-style: italic; }
+  .verb-card .question {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 22px; line-height: 1.4; color: var(--ink-dim);
+    margin: 0 0 18px;
+  }
+  .verb-card.us .question { color: var(--ink); }
+  .verb-card .note {
+    font-family: var(--sans); font-weight: 300; font-size: 13px;
+    line-height: 1.7; color: var(--ink-mute); margin: 0;
+  }
+
+  .product-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    max-width: 1180px; margin: 0 auto;
+  }
+  @media (max-width: 820px) { .product-grid { grid-template-columns: 1fr; } }
+  .product-card {
+    background: var(--bg); padding: 48px 36px 44px;
+    border-top: 1px solid var(--line);
+  }
+  .product-card .product-name {
+    font-family: var(--serif); font-weight: 400; font-size: 36px;
+    color: var(--ink); margin: 0 0 8px; line-height: 1.1;
+  }
+  .product-card .product-tag {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.28em;
+    font-size: 10px; color: var(--accent);
+    margin-bottom: 22px; display: block;
+  }
+  .product-card ul { list-style: none; padding: 0; margin: 0 0 18px; }
+  .product-card li {
+    font-family: var(--sans); font-weight: 300; font-size: 14px;
+    line-height: 1.7; color: var(--ink-dim);
+    padding: 8px 0; border-top: 1px dotted var(--line);
+  }
+  .product-card li:first-child { border-top: 1px solid var(--line); padding-top: 14px; }
+  .product-card .product-note {
+    font-family: var(--serif); font-style: italic;
+    font-size: 15px; line-height: 1.6; color: var(--ink-mute);
+    margin: 14px 0 0;
+  }
+
+  /* ---------- acknowledgments ---------- */
+  .ack { padding: 100px 0 80px; background: #060607; border-top: 1px solid var(--line); }
+  .ack-inner { max-width: 760px; margin: 0 auto; text-align: center; padding: 0 40px; }
+  .ack .ack-tag {
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.32em;
+    font-size: 10px; color: var(--ink-mute); display: block; margin-bottom: 30px;
+  }
+  .ack p {
+    font-family: var(--serif); font-style: italic; font-size: clamp(17px, 1.7vw, 21px);
+    line-height: 1.65; color: var(--ink-dim); margin: 0 0 14px;
+  }
+  .ack p em { color: var(--ink); font-style: italic; }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav class="nav" id="nav">
+  <a href="#top" class="brand">The White Room</a>
+  <ul>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#questions">Questions</a></li>
+    <li><a href="#manifesto">Manifesto</a></li>
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#circuit">Circuit</a></li>
+    <li><a href="#letters">Letters</a></li>
+    <li><a href="#closing">Closing</a></li>
+  </ul>
+  <a href="https://twr-final.vercel.app/" target="_blank" rel="noopener" class="play">Enter</a>
+</nav>
+
+<!-- ========== HERO ========== -->
+<header class="hero" id="top">
+  <div class="hero-media"></div>
+  <div class="hero-video" aria-hidden="true">
+    <iframe
+      id="heroTrailer"
+      src="https://www.youtube-nocookie.com/embed/uUj8MCKf_J0?autoplay=1&mute=1&loop=1&playlist=uUj8MCKf_J0&controls=0&showinfo=0&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1&disablekb=1&enablejsapi=1"
+      title="The White Room — Trailer"
+      frameborder="0"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen></iframe>
+  </div>
+  <div class="hero-inner">
+    <div class="eyebrow">Columbia GSAPP · CDP · Spring 2026</div>
+    <h1>The <em class="light">White</em><br/>Room</h1>
+    <p class="lede">A single-session journaling RPG and computational tool for psychological reflection — built to critique the violence of quantification in emotion AI, by enacting that critique from the inside.</p>
+    <div class="meta">
+      <span>Behavioral Design</span>
+      <span>Affective Computing</span>
+      <span>Interactive Narrative</span>
+      <span>Transformative Experience Design</span>
+      <span>Ludic Psychology</span>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<!-- ========== 01 · THE VIOLENCE OF QUANTIFICATION ========== -->
+<section class="opening" id="problem">
+  <div class="container">
+    <div class="grid">
+      <div>
+        <span class="chapter-tag">Part I · The Problem</span>
+        <span class="section-label">01 — The Violence of Quantification</span>
+        <h2 class="section-title">Systems classify you. <em>That classification is not you.</em></h2>
+        <p class="kicker">The language used to define you should be yours. Only then can you live in the world on your own terms.</p>
+      </div>
+      <div class="body-prose">
+        <p>In the dominant model of affective computing, emotion is treated as composable — a discrete vocabulary of basic feelings (fear, joy, sadness, anger, surprise, disgust) that combine like pigments to produce more complex states. <em>Fear plus Joy yields Desperation. Fear plus Sadness yields Misery.</em> The diagram looks like an equation. It looks like a chemistry textbook.</p>
+        <p>This logic — inherited through Paul Ekman's universal basic emotions and formalized in Robert Plutchik's wheel — has migrated, almost unmodified, into the architecture of contemporary emotion recognition. Facial expression APIs return softmax probabilities. Sentiment analyzers map text to scalar valences. Wearables produce heart-rate-variability scores annotated with affective inferences.</p>
+        <p>Each system asks the same question: <strong>what is this person feeling, and to what degree?</strong> And each system answers with a number, or a label, or both.</p>
+        <p>But there is a category of human experience that does not appear on this chart.</p>
+        <blockquote>
+          The violence is not in the act of measurement itself. It is in the assumption that what cannot be measured does not exist — and that what can be measured exists only in the form the measurement permits.
+        </blockquote>
+        <p>This is what I have come to call <em>the violence of quantification</em>. Han gets read as depression. Jeong gets read as attachment disorder. Liget gets read as aggression. The chart's blind spots are not neutral; they are productive. They produce a particular world — a world in which only certain feelings are real, only certain feelings have names, only certain feelings can be acted on.</p>
+      </div>
+    </div>
+
+    <!-- weather words -->
+    <div class="weather reveal">
+      <div class="weather-word">
+        <div class="glyph">한</div>
+        <div class="name">han · 한</div>
+        <p>An accumulated grief that does not resolve into mourning; a longing braided with resentment that has no English single-word equivalent.</p>
+      </div>
+      <div class="weather-word">
+        <div class="glyph">정</div>
+        <div class="name">jeong · 정</div>
+        <p>An affection that grows through proximity rather than declaration, attaching to people and places without ever quite naming itself.</p>
+      </div>
+      <div class="weather-word">
+        <div class="glyph">liget</div>
+        <div class="name">liget · Ilongot</div>
+        <p>A high-arousal collective energy directed outward — not Fear plus Joy, not anywhere on the wheel. Not a translation problem. A category problem.</p>
+      </div>
+    </div>
+
+    <div class="body-prose" style="margin-top: 60px;">
+      <p>None of these are emotions in the Plutchik sense. None of them can be added to or subtracted from anything else. <strong>They are not building blocks; they are weather.</strong></p>
+      <blockquote>
+        Until you make the unconscious conscious, it will direct your life and you will call it fate.
+        <cite>Carl Jung</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BLEED IMAGE: emotional ai ========== -->
+<div class="bleed reveal">
+  <img src="asset/emotionalai.png" alt="Emotion AI schema — Plutchik's emotion arithmetic" />
+  <div class="bleed-cap">Fig. 1.1 — Plutchik's emotion arithmetic. The deck of psychological tradition emotion AI inherits.</div>
+</div>
+
+<figure class="figure reveal">
+  <img src="asset/emotionalai2.png" alt="Plutchik's wheel and basic-emotion taxonomy" />
+  <figcaption>Fig. 1.2 — <em>What the wheel can hold, and what falls through.</em> Han, jeong, liget have no coordinates here.</figcaption>
+</figure>
+
+<!-- ========== 02 · RESEARCH QUESTIONS ========== -->
+<section class="rqs" id="questions">
+  <div class="container">
+    <div class="rqs-head">
+      <span class="chapter-tag">Part I · The Problem</span>
+      <span class="section-label">02 — Research Questions</span>
+      <h2 class="section-title">Three questions, <em>one wager</em>.</h2>
+      <p class="lede-serif">Designing inside the apparatus is more honest than designing outside it — because the apparatus is what the player will encounter in everyday life.</p>
+    </div>
+    <div class="rqs-grid">
+      <article class="rq reveal">
+        <span class="rq-num">RQ 1</span>
+        <p class="rq-q">How can we make visible the experience that exceeds quantification — from within a system of quantification?</p>
+        <p class="rq-body">A direct response to the violence described above. To stage refusal from outside is to assume the player has somewhere else to stand. To stage refusal from inside is to give them tools for a refusal they can practice in the world they actually inhabit.</p>
+      </article>
+      <article class="rq reveal">
+        <span class="rq-num">RQ 2</span>
+        <p class="rq-q">How can clinical psychological instruments — such as defense mechanisms — be translated into game mechanics?</p>
+        <p class="rq-body">Defense mechanisms were developed inside the room of psychoanalysis — Anna Freud, Vaillant, Cramer, the DSQ-60, the DMRS-SR-30. They were not designed for the inside of a game. The translation must preserve the clinical insight (defenses are adaptive intelligence, not pathology) while opening the form to play.</p>
+      </article>
+      <article class="rq reveal">
+        <span class="rq-num">RQ 3</span>
+        <p class="rq-q">What kinds of recognition and consolation become possible through asymmetric, anonymous exchange between players?</p>
+        <p class="rq-body">Drawing on Postcrossing, the Melanesian Kula Ring, and Edgar Cahn's TimeBanking — what becomes possible when one person's pattern is paired, algorithmically and anonymously, with another person's letter? Not therapy. Not friendship. Something in between — being witnessed by someone you will never meet.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 03 · MANIFESTO ========== -->
+<section class="manifesto" id="manifesto">
+  <div class="container">
+    <span class="chapter-tag">Manifesto</span>
+    <span class="section-label">03 — Defense as Adaptive Intelligence</span>
+    <h2 class="section-title">We do not make games to <em>classify</em> people.<br/>We make rooms where people can <em>interpret</em> themselves.</h2>
+    <div class="lines">
+      <p>The world is not fixed — it is arranged according to the blueprint of our mind, our defense mechanisms. The moment we understand that blueprint, we stop being mere residents of the world and become its designers.</p>
+      <p>Defense is not deficiency. It is adaptive intelligence — the way we arrange the world into a form we can live in. <span class="strong">The avoidant person is a designer of distance. The intellectualizer is a designer of frames. The projector is a designer of locations.</span></p>
+      <p>To recognize this design sense is to recognize the person — whether that person is oneself or someone else.</p>
+    </div>
+    <p class="pull">A system may classify us. It should not define us.</p>
+    <div class="lines">
+      <p>We each paint the world in our own style — the style of our defense mechanisms. For some, it appears as a rough black-and-white noir; for others, a vivid comic. <span class="strong">What matters is knowing what your style is — because only then can you truly connect with others' worlds.</span></p>
+      <p>The White Room does not give the player a name for their style. It gives them a room to walk through, a card to draw, a stranger's letter to read, an image to take home. The player's style is what they will recognize, eventually, in the patterns of their own life — and what they will paint, in turn, into the lives of others.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== POSITIONING DIAGRAMS ========== -->
+<div class="figure-pair reveal">
+  <figure>
+    <img src="asset/Gameconcept.png" alt="Game concept positioning — Reflective Play" />
+    <figcaption>Fig. 3.1 — <em>The concept lattice.</em> Where The White Room sits among reflective-play, projective tests, and journaling RPGs.</figcaption>
+  </figure>
+  <figure>
+    <img src="asset/archive_positioning.png" alt="Archive positioning — letters, oracle decks, postcards" />
+    <figcaption>Fig. 3.2 — <em>Archival lineage.</em> Postcrossing, Kula Ring, TimeBanking, and the long history of asymmetric exchange.</figcaption>
+  </figure>
+</div>
+
+<!-- ========== 03a-2 · DEFENSE MECHANISM · A BRIEF DEFINITION ========== -->
+<section class="primer" id="defense-primer" style="padding: 140px 0 60px; background: var(--bg);">
+  <div class="container" style="max-width: 1080px;">
+    <div style="text-align: center; max-width: 760px; margin: 0 auto 50px;">
+      <span class="chapter-tag">Manifesto</span>
+      <span class="section-label">03a · cont. — What is a Defense Mechanism?</span>
+      <h2 class="section-title" style="margin-top: 18px;">A short <em>definition</em>.</h2>
+    </div>
+
+    <figure class="figure reveal" style="padding: 0; margin: 0 auto 50px;">
+      <img src="asset/whatisdefenselevel.png" alt="What is a defense mechanism — levels and structure" />
+      <figcaption>Fig. 3.0 — <em>The four levels.</em> Mature, Neurotic, Immature, Psychotic — Vaillant's grouping, kept as structure, refused as moral ladder.</figcaption>
+    </figure>
+
+    <div class="body-prose reveal" style="max-width: 720px; margin: 0 auto;">
+      <p>A <strong>defense mechanism</strong> is the unconscious psychological strategy through which the mind protects itself from anxiety, internal conflict, or the parts of reality it cannot yet hold. The term enters psychology with Anna Freud (1936) and is later organized by George Vaillant into a four-level grouping — <em>mature, neurotic, immature, psychotic</em> — according to how much they distort reality and how adaptive they are over a life.</p>
+      <p>In clinical literature the framework is usually diagnostic: defenses are read as symptoms, and the goal is to soften or replace them. This project takes the same vocabulary and re-tags it. Defenses are not deficits. They are <em>the shape of one's adaptation</em> — the way each person has arranged the world into something they can live in.</p>
+      <blockquote>
+        The avoidant person is a designer of distance. The intellectualizer is a designer of frames. The projector is a designer of locations.
+      </blockquote>
+      <p>The four levels remain in the system as metadata — never as a moral ladder, never returned to the player as a label.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 03b · AGAINST THE EXISTING SYSTEMS ========== -->
+<section class="contrast" id="against">
+  <div class="container">
+    <div class="contrast-head">
+      <span class="chapter-tag">Manifesto</span>
+      <span class="section-label">03b — Against the Existing Systems</span>
+      <h2 class="section-title">Three reversals,<br/><em>one ethic</em>.</h2>
+      <p class="lede-serif" style="margin: 30px auto 0;">The frame opposes itself to three default operations of contemporary emotion AI. These reversals are the operational ethics of the project.</p>
+    </div>
+    <div class="contrast-rows reveal">
+      <div class="contrast-row">
+        <div class="from">Diagnosis</div>
+        <div class="arrow">becomes</div>
+        <div class="to">Reflection</div>
+      </div>
+      <div class="contrast-row">
+        <div class="from">Classification</div>
+        <div class="arrow">becomes</div>
+        <div class="to">Interpretation</div>
+      </div>
+      <div class="contrast-row">
+        <div class="from">Measurement</div>
+        <div class="arrow">becomes</div>
+        <div class="to">Mirroring</div>
+      </div>
+    </div>
+    <p class="lede-serif" style="margin: 70px auto 0; text-align: center;">Diagnosis names the player from outside. Reflection leaves the naming to the player. Classification treats categories as facts about the person. Interpretation treats them as moves in a conversation. Measurement converts experience into data. Mirroring returns experience to the person in a form they can recognize and revise.</p>
+  </div>
+</section>
+
+<!-- ========== 03c · FOUR APPROACHES → REFLECTIVE PLAY ========== -->
+<section class="approaches" id="approaches">
+  <div class="container">
+    <div class="approaches-head">
+      <span class="chapter-tag">Theoretical Frame</span>
+      <span class="section-label">03c — Reflective Play as a Frame</span>
+      <h2 class="section-title">Four traditions,<br/><em>one mode of play</em>.</h2>
+      <p class="lede-serif" style="margin: 30px auto 0;">The project sits at the intersection of four traditions, each providing one structural commitment.</p>
+    </div>
+    <div class="approaches-grid reveal">
+      <article class="approach">
+        <span class="approach-tag">Psychoanalysis</span>
+        <h3>The defense as adaptive intelligence.</h3>
+        <p>From Freud's original taxonomy through Anna Freud's <em>The Ego and the Mechanisms of Defence</em> to Vaillant's developmental hierarchy and Cramer's empirical operationalization — the mind protects itself, often without the self knowing, through patterned operations on perception, memory, and feeling.</p>
+      </article>
+      <article class="approach">
+        <span class="approach-tag">Social-Cognitive</span>
+        <h3>Pattern is not destiny.</h3>
+        <p>The lineage from Bandura through Mischel to contemporary self-regulation theory: people can recognize their own scripts, and once a script is recognized, it can be revised. The third phase of the game — <em>Meta-Recognition</em> — takes its name from this premise.</p>
+      </article>
+      <article class="approach">
+        <span class="approach-tag">Projective Hypothesis</span>
+        <h3>The card withholds; the player gives.</h3>
+        <p>Murray and Morgan's TAT (1935): ambiguous stimuli call forth the structures of the perceiver's interior life. The rooms, oracle cards, LLM's reflective questions, and the closing blank-fill all function as projective surfaces. The player completes them, and in completing them, reveals.</p>
+      </article>
+      <article class="approach">
+        <span class="approach-tag">Constructivist · Narrative</span>
+        <h3>The player's own language.</h3>
+        <p>From Bruner's <em>Acts of Meaning</em> through White and Epston's narrative therapy: the therapeutic act is not the imposition of a label but the re-authoring of a story. <em>"I sit by the window often"</em> is more useful than <em>avoidant</em>. The narrative is what gets to be revised. The label only freezes.</p>
+      </article>
+    </div>
+    <p class="approaches-converge reveal">These four converge in what I call <em>Reflective Play</em> — a mode of interaction in which game mechanics function as psychological interfaces, behavioral data feeds spatial feedback, and a computational system stages the conditions under which a player can recognize their own patterns without being told what those patterns are.</p>
+  </div>
+</section>
+
+<!-- ========== 03d · PRECEDENTS · PROJECTION AND THE SINGLE VERB ========== -->
+<section class="precedents" id="precedents">
+  <div class="container">
+    <div class="precedents-head">
+      <span class="chapter-tag">Precedents</span>
+      <span class="section-label">03d — Projection · The Single Verb · Adjacent Products</span>
+      <h2 class="section-title">What we inherit,<br/><em>what we depart from</em>.</h2>
+      <p class="lede-serif" style="margin: 30px auto 0;">The project draws on three lineages — the projective surface, the journaling RPG, and the social-psychological app — and takes from each only what serves the player who does not yet know themselves.</p>
+    </div>
+
+    <!-- A. Projection -->
+    <span class="sub">A · The Projective Surface</span>
+    <div class="projection-grid reveal">
+      <figure>
+        <img src="asset/projection_tat.jpeg" alt="Thematic Apperception Test card — ambiguous human scene" />
+        <figcaption>Fig. 3.3 — A TAT plate. The image withholds; the viewer fills in the story.</figcaption>
+      </figure>
+      <div class="body-prose">
+        <p>Henry Murray and Christiana Morgan's <em>Thematic Apperception Test</em> (1935) established a single methodological claim that this project takes seriously: ambiguous stimuli call forth the structures of the perceiver's interior life. Show a person an unclear scene, ask them what is happening, and the answer they give will be patterned — and the pattern will be theirs.</p>
+        <p>The same logic underwrites the journaling RPG, where the player narrates an interior in response to a fictional one. <strong>Indirect self-confession.</strong> The mask of fiction is what makes the truth speakable. The player describes a character; the description is, quietly, also a description of the player.</p>
+        <p>The White Room treats every layer of the game as a projective surface — the rooms themselves, the oracle cards, the LLM's reflective questions, the closing blank-fill. The player completes them, and in completing them, reveals.</p>
+        <blockquote>The more the surface withholds, the more the player gives.</blockquote>
+      </div>
+    </div>
+
+    <!-- B. The Single Verb -->
+    <span class="sub">B · The Single Verb</span>
+    <p class="lede-serif" style="text-align: center; max-width: 820px; margin: 0 auto 50px;">Every story-driven game can be compressed into a single verb — the core experience the game asks the player to perform.</p>
+    <div class="verb-grid reveal">
+      <article class="verb-card">
+        <div class="game">Life is Strange</div>
+        <div class="verb">Rewind</div>
+        <p class="question">What if you could undo it?</p>
+        <p class="note">The game of consequence and revision. Time as the player's instrument.</p>
+      </article>
+      <article class="verb-card">
+        <div class="game">Until Dawn</div>
+        <div class="verb">Survive</div>
+        <p class="question">What if you could save them?</p>
+        <p class="note">The game of branching peril. Choice as the difference between living and dead.</p>
+      </article>
+      <article class="verb-card us">
+        <div class="game">The White Room</div>
+        <div class="verb">Witness</div>
+        <p class="question">What if you didn't know yourself?</p>
+        <p class="note">The game of recognition. Not action against the world, but attention turned inward — and a stranger turning attention back.</p>
+      </article>
+    </div>
+
+    <!-- C. Adjacent Products -->
+    <span class="sub">C · Adjacent Products</span>
+    <p class="lede-serif" style="text-align: center; max-width: 820px; margin: 0 auto 50px;">Two products have already taken pieces of this terrain. Each succeeds at scale — and each shows the cost of doing it differently than the project intends.</p>
+    <div class="product-grid reveal">
+      <article class="product-card">
+        <span class="product-tag">Personality · Social</span>
+        <h3 class="product-name">Co–Star</h3>
+        <ul>
+          <li>Astrology-based personality analysis at scale.</li>
+          <li>Automated profile generation, designed for sharing.</li>
+          <li>"Your day at a glance" — a daily computational verdict.</li>
+          <li>Social layer — friends compared, compatibilities scored.</li>
+        </ul>
+        <p class="product-note">A reading is delivered. The player consumes. The labels travel between profiles. The computation is the product, not the prompt.</p>
+      </article>
+      <article class="product-card">
+        <span class="product-tag">Anonymous Mutual Aid · Clinical</span>
+        <h3 class="product-name">Koko</h3>
+        <ul>
+          <li>Anonymous emotional support platform.</li>
+          <li>Crowdsourced cognitive reappraisal — strangers helping strangers reframe.</li>
+          <li>Validated in an RCT to improve depression-related outcomes.</li>
+          <li>Asymmetric exchange: the helper and the helped are not the same person.</li>
+        </ul>
+        <p class="product-note">The architecture closest to The White Room's letter system. Where Koko trades reappraisals as text, this project trades reappraisals as letters, poems, and atmospheric images.</p>
+      </article>
+    </div>
+
+    <p class="lede-serif" style="text-align: center; max-width: 880px; margin: 70px auto 0;">From <em>Co–Star</em>, the project takes the recognition that millions of people will accept a computational reading of themselves. From <em>Koko</em>, the structural insight that asymmetric, anonymous exchange between strangers can do meaningful psychological work. From the journaling RPG, the form in which a player can narrate themselves through the cover of a character. From the TAT, the projective principle that ambiguity is a method.</p>
+    <p class="lede-serif" style="text-align: center; max-width: 880px; margin: 24px auto 0; color: var(--accent); font-style: italic;">What the project refuses, from all of them, is the closing label. The reading is not returned as a name.</p>
+  </div>
+</section>
+
+<!-- ========== 04 · THE FIVE ROOMS ========== -->
+<section class="rooms" id="rooms">
+  <div class="container">
+    <div class="rooms-head">
+      <div>
+        <span class="chapter-tag">Part II · The System</span>
+        <span class="section-label">04 — The Five Rooms</span>
+        <h2 class="section-title">Five rooms,<br/><em>one passage</em>.</h2>
+      </div>
+      <p>The escape-room scaffold provides three affordances: a constrained spatial experience to move through, a logic of obstacles and resolution that licenses interaction, and a familiar grammar of clue, hesitation, and recognition — repurposed for psychological rather than puzzle-logical content. The rooms are spaces, not themes. They represent familiar interior architectures, defamiliarized.</p>
+    </div>
+
+    <figure class="figure tight reveal" style="padding: 0;">
+      <img src="asset/Userjourney1.png" alt="User journey — three phases of The White Room" />
+      <figcaption>Fig. 4.1 — <em>Three phases.</em> Entry · The Five Rooms · The Letter and the Card.</figcaption>
+    </figure>
+
+    <!-- Seven Phases table -->
+    <div class="phases-table reveal">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Phase</th><th>Player</th><th>System</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Landing / Intro</td><td>Begins</td><td>Generates session ID, initializes state</td></tr>
+          <tr><td>2</td><td>Rooms 1–5</td><td>Explores 3D rooms, makes constrained choices, writes journals between rooms</td><td>Logs each choice with three-axis labels (metaphors / operations / motifs), VAD coordinates, defense tags</td></tr>
+          <tr><td>3</td><td>Conversation</td><td>Holds a six-turn dialogue with an LLM voice</td><td>Conditions on a unified defense profile and a film-stimulus stem</td></tr>
+          <tr><td>4</td><td>Blank Fill</td><td>Completes one sentence in their own words</td><td>Embeds that sentence at 3,072 dimensions</td></tr>
+          <tr><td>5</td><td>Letter</td><td>Receives a stranger's letter; may reply or hold silence</td><td>Routes by defense category and cosine similarity</td></tr>
+          <tr><td>6</td><td>Card</td><td>Receives their own talisman — image, poem, QR</td><td>Generates the image, matches the poem, encodes the QR</td></tr>
+          <tr><td>7</td><td>Virtual Community Gallery</td><td>Returns to the Infinity Wall</td><td>Renders shared letters in 3D space</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rooms-grid">
+      <a class="room reveal" href="#">
+        <img src="asset/r1_pic.png" alt="Room 1 — Living Room" />
+        <div class="room-info">
+          <div class="num">Room 01 · Domestic</div>
+          <div class="name">Living Room</div>
+          <div class="desc">Cozy, intimate, lamp-lit. The room of comfort. The first encounter, where the familiar is invited to become strange.</div>
+        </div>
+      </a>
+      <a class="room reveal" href="#">
+        <img src="asset/r2_pic.png" alt="Room 2 — Hallway I" />
+        <div class="room-info">
+          <div class="num">Room 02 · Transitional</div>
+          <div class="name">Hallway I</div>
+          <div class="desc">Gallery-like; movie posters on the walls. A breath pause. Between rooms, between selves.</div>
+        </div>
+      </a>
+      <a class="room reveal" href="#">
+        <img src="asset/r3_pic.png" alt="Room 3 — Party Room" />
+        <div class="room-info">
+          <div class="num">Room 03 · Performative</div>
+          <div class="name">Party Room</div>
+          <div class="desc">Yellow lights, trophy, festive lounge. Many people. Whose attention do you reach for?</div>
+        </div>
+      </a>
+      <a class="room reveal" href="#">
+        <img src="asset/r4_pic.png" alt="Room 4 — Hallway II" />
+        <div class="room-info">
+          <div class="num">Room 04 · Institutional</div>
+          <div class="name">Hallway II</div>
+          <div class="desc">Locker-lined, school-like, colder. A second pause. The same corridor is no longer the same corridor.</div>
+        </div>
+      </a>
+      <a class="room reveal" href="#">
+        <img src="asset/r5_pic.png" alt="Room 5 — Cafe-like Room" />
+        <div class="room-info">
+          <div class="num">Room 05 · Reflective</div>
+          <div class="name">The Arch</div>
+          <div class="desc">A round portal arch. Two chairs. A table set for a meeting that has not yet begun. The room of waiting and of meeting.</div>
+        </div>
+      </a>
+    </div>
+
+    <aside class="aside reveal">
+      <span class="aside-tag">5b · The Guide</span>
+      <h3>A small <em>green sprout</em> at the threshold.</h3>
+      <p>The game opens with a short trailer and is accompanied by a guide character — a small, glowing, sprout-like figure who appears at thresholds with quiet questions:</p>
+      <p><em>"You made it this far. How was it?"</em></p>
+      <p>The guide is not a tutor. It does not explain mechanics. It marks moments of transition, and offers the player a small, friendly point of contact in a space that is otherwise structured to be encountered alone.</p>
+    </aside>
+
+    <aside class="aside reveal">
+      <span class="aside-tag">5c · The Oracle Cards</span>
+      <h3>Eight iterations to <em>black-and-white ink</em>.</h3>
+      <p>The card deck went through eight design iterations. Earlier versions experimented with photographic imagery, with abstract geometric patterns, and with ambiguous human situations — small dramatic vignettes intended to function like the original TAT plates.</p>
+      <p>The final version returned to a more atmospheric register: black-and-white ink illustrations of liminal natural and architectural spaces — a moon over a canyon, a bare tree beside ascending stairs, a still life of tea and stones, a doorway opening onto water.</p>
+      <p>Ambiguous human situations turned out to project too strongly — the player saw a story, and the story crowded out the player's own associations. The atmospheric cards functioned more like Rorschach inkblots: enough form to anchor attention without supplying narrative content.</p>
+      <p><em>The more the card withholds, the more the player gives.</em></p>
+    </aside>
+
+    <!-- ===== The Deck · 20 talisman cards (interactive rail) ===== -->
+    <div class="deck-block reveal" id="deck">
+      <div class="deck-head">
+        <h3 class="deck-title">The deck, <em>spread.</em></h3>
+        <div class="deck-meta">
+          <div>Fig. 5.2 · The Talisman Deck</div>
+          <div><strong>20</strong> · Black-and-white ink · Final iteration</div>
+        </div>
+      </div>
+      <div class="deck-rail" id="deckRail" role="list" aria-label="Twenty talisman cards">
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 01</span><img src="asset/card_deck/1 copy.png"  alt="Talisman card 1"  loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 02</span><img src="asset/card_deck/2 copy.png"  alt="Talisman card 2"  loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 03</span><img src="asset/card_deck/3 copy.png"  alt="Talisman card 3"  loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 04</span><img src="asset/card_deck/4 copy.png"  alt="Talisman card 4"  loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 05</span><img src="asset/card_deck/5 copy.png"  alt="Talisman card 5"  loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 06</span><img src="asset/card_deck/6 copy.png"  alt="Talisman card 6"  loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 07</span><img src="asset/card_deck/7 copy.png"  alt="Talisman card 7"  loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 08</span><img src="asset/card_deck/8 copy.png"  alt="Talisman card 8"  loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 09</span><img src="asset/card_deck/9 copy.png"  alt="Talisman card 9"  loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 10</span><img src="asset/card_deck/10 copy.png" alt="Talisman card 10" loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 11</span><img src="asset/card_deck/11 copy.png" alt="Talisman card 11" loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 12</span><img src="asset/card_deck/12 copy.png" alt="Talisman card 12" loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 13</span><img src="asset/card_deck/13 copy.png" alt="Talisman card 13" loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 14</span><img src="asset/card_deck/14 copy.png" alt="Talisman card 14" loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 15</span><img src="asset/card_deck/15 copy.png" alt="Talisman card 15" loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 16</span><img src="asset/card_deck/16 copy.png" alt="Talisman card 16" loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 18</span><img src="asset/card_deck/18 copy.png" alt="Talisman card 18" loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 19</span><img src="asset/card_deck/19 copy.png" alt="Talisman card 19" loading="lazy"/></div>
+        <div class="deck-card" role="listitem"><span class="deck-num">N° 20</span><img src="asset/card_deck/20 copy.png" alt="Talisman card 20" loading="lazy"/></div>
+      </div>
+      <div class="deck-foot">
+        <span class="deck-hint">Drag · Scroll · Hover<em>The more the card withholds, the more the player gives.</em></span>
+        <span class="deck-hint">Spread · Not shuffled</span>
+      </div>
+    </div>
+
+    <figure class="figure reveal" style="padding: 0;">
+      <img src="asset/Userjourney2.png" alt="Five-room timeline with logging streams" />
+      <figcaption>Fig. 5.1 — <em>The session timeline.</em> Five rooms, three logged streams, one closing sentence.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ========== 05 · METHOD · THREE-AXIS LOG ========== -->
+<section class="method" id="method">
+  <div class="container">
+    <div class="head">
+      <div>
+        <span class="chapter-tag">Part II · The System</span>
+        <span class="section-label">05 — Inside the Room · The Three-Axis Log</span>
+        <h2 class="section-title">Three streams,<br/><em>one timeline</em>.</h2>
+      </div>
+      <div class="body-prose">
+        <p>While the player navigates the space and interacts with cards and objects, three streams of data are logged in parallel — aligned to a shared time axis, but never forced into agreement.</p>
+        <p>Where they converge, a pattern surfaces. Where they diverge, the discrepancy is preserved. The output is not a single label, but a map of where behavior, narrative, and dialogue pull in different directions — the texture from which the session's defense profile is read.</p>
+        <blockquote>
+          The runtime feels fast and atmospheric because the offline pipeline is slow and intentional. The thinness of the surface and the thickness of the engine are the same design decision, looked at from two sides.
+        </blockquote>
+      </div>
+    </div>
+    <div class="streams">
+      <div class="stream reveal">
+        <div class="num">Stream 01 · Behavior</div>
+        <h3>Every click, hover, dwell.</h3>
+        <p>The Explicit Choice Log. Timestamps, event identifiers, choice values, latency, hover paths, dwell time at thresholds, the order in which objects are approached. The layer of what the player <em>did</em>.</p>
+      </div>
+      <div class="stream reveal">
+        <div class="num">Stream 02 · Narrative</div>
+        <h3>Metaphors, operations, motifs.</h3>
+        <p>The Implicit Narrative Log. Responses to oracle cards (TAT-style projective stimuli) and journal prompts, coded along three axes — alongside VAD coordinates and primary/secondary defense tags drawn from the project's twenty-eight-item codebook.</p>
+      </div>
+      <div class="stream reveal">
+        <div class="num">Stream 03 · Dialogue</div>
+        <h3>Six turns at the arch.</h3>
+        <p>An LLM voice, running Claude Sonnet 4.5, joins the player at thresholds and during the closing conversation in a register the spec calls <em>Abyss Glide</em> — a tone of patient, slightly remote curiosity. The voice is not the analytical engine. It is a participant.</p>
+      </div>
+    </div>
+    <div class="method-strip reveal">
+      <img src="asset/Behav1.png" alt="Behavior stream" />
+      <img src="asset/llmchat.png" alt="LLM dialogue stream" />
+      <img src="asset/betweenroomchat.png" alt="Between-room journaling" />
+    </div>
+
+    <aside class="aside reveal">
+      <span class="aside-tag">A note on tone · 6c</span>
+      <h3>The voice runs in a register the spec calls <em>Abyss Glide</em>.</h3>
+      <p>A tone of <em>patient, slightly remote curiosity.</em> The LLM is not the analytical engine. It does not interpret the player. It asks questions about a film stimulus selected by the player's primary defense — <em>What is the character holding back? What would you do, in their place? Why?</em></p>
+      <p>The player answers, and in answering, articulates a position — a position the system records but does not return. The conversation is the last piece of language the player produces inside the game; it sets the conditions for the blank that follows.</p>
+    </aside>
+
+    <figure class="figure reveal" style="padding: 0;">
+      <img src="asset/threeaxislog.png" alt="Three-axis log — Behavior, Narrative, Dialogue along a shared timeline" />
+      <figcaption>Fig. 5.4 — <em>The three-axis log.</em> Behavior, Narrative, and Dialogue logged in parallel — converging where a pattern surfaces, diverging where the discrepancy is preserved.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ========== 06 · THE STACK ========== -->
+<section class="stack" id="stack">
+  <div class="container">
+    <div class="stack-head">
+      <span class="chapter-tag">Part II · The System</span>
+      <span class="section-label">06 — The Poetic Circuit · Architecture</span>
+      <h2 class="section-title">Classifies, but does not <em>diagnose</em>.</h2>
+      <p class="lede-serif">Inside the engine, every click becomes a labeled vector. At the surface, every clinical word has been removed. The system knows the player in a particular language, and the language never reaches the player.</p>
+    </div>
+    <figure class="stat-headline reveal">
+      <img src="asset/Pipelinecount.png" alt="Pipeline scale: 20 Python scripts, 10 SQL migrations, 6 corpora, 28 defenses" />
+      <figcaption>The runtime is approximately two minutes of player experience. It rests on a much larger offline body of work — roughly twenty Python pipeline scripts and ten-plus SQL migrations — that build the corpora, synthesize the codebook from clinical literature via RAG, label the choice library, embed the poem corpus, and validate the schema. <em>The thinness of the surface and the thickness of the engine are the same design decision, looked at from two sides.</em></figcaption>
+    </figure>
+
+    <table>
+      <tbody>
+        <tr><td>Frontend</td><td>Next.js 16 + React Three Fiber</td><td>One framework for 3D rooms and standard UI.</td></tr>
+        <tr><td>Database</td><td>Supabase Postgres + pgvector</td><td>HNSW index, halfvec(3072) — embedded similarity at production scale.</td></tr>
+        <tr><td>Analysis LLM</td><td>Claude Opus 4.7</td><td>One deep read at session-end → unified <em>session_analysis</em> profile.</td></tr>
+        <tr><td>Conversation LLM</td><td>Claude Sonnet 4.5</td><td>Latency-sensitive turns, conditioned on the deep read.</td></tr>
+        <tr><td>Embeddings</td><td>OpenAI text-embedding-3-large</td><td>3,072 dims. Single embedding contract across all retrieval surfaces.</td></tr>
+        <tr><td>Image</td><td>Replicate Flux Schnell</td><td>Fast, atmospheric, cheap. The talisman's metaphorical signature.</td></tr>
+        <tr><td>PDF</td><td>@react-pdf/renderer</td><td>Two-page A6 talisman, server-rendered for pop-up events.</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="figure reveal" style="padding: 0;">
+      <img src="asset/offlinepipeline.png" alt="Offline pipeline diagram — corpora, embedding, classification, retrieval" />
+      <figcaption>Fig. 6.0 — <em>The offline pipeline.</em> Corpora are tagged, embedded, and indexed long before the player ever opens the door.</figcaption>
+    </figure>
+
+    <p class="lede-serif" style="margin: 80px auto 24px; text-align: center;">Thirteen tables hold the system's memory.</p>
+    <div class="schema-grid reveal">
+      <div class="schema-cell">defenses_codebook<span class="schema-note">28 defenses · synthesized via RAG</span></div>
+      <div class="schema-cell">clinical_corpus_chunks<span class="schema-note">Vaillant · Cramer · DSQ-60 · DMRS-SR-30</span></div>
+      <div class="schema-cell">choice_library<span class="schema-note">~200 pre-labeled choices</span></div>
+      <div class="schema-cell">poems_corpus<span class="schema-note">Korean &amp; English, by category</span></div>
+      <div class="schema-cell">letter_seeds<span class="schema-note">commissioned letters · pseudonymous</span></div>
+      <div class="schema-cell">film_stimuli<span class="schema-note">scene stems for the conversation</span></div>
+      <div class="schema-cell">sessions<span class="schema-note">one row per playthrough</span></div>
+      <div class="schema-cell">behavior_log<span class="schema-note">click · hover · dwell · latency</span></div>
+      <div class="schema-cell">narrative_log<span class="schema-note">3-axis labels · VAD · defense tags</span></div>
+      <div class="schema-cell">session_analysis<span class="schema-note">unified end-of-session profile</span></div>
+      <div class="schema-cell">letter_exchanges<span class="schema-note">player ↔ stranger · pinned</span></div>
+      <div class="schema-cell">letter_replies<span class="schema-note">replies to letters via QR</span></div>
+      <div class="schema-cell">talisman_cards<span class="schema-note">image · poem · QR · snapshot</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 06b · THREE DESIGN COMMITMENTS ========== -->
+<section class="commitments" id="commitments">
+  <div class="container">
+    <div class="commitments-head">
+      <span class="chapter-tag">Design Ethics</span>
+      <span class="section-label">06b — Three Design Commitments</span>
+      <h2 class="section-title">What the engine <em>refuses</em>.</h2>
+      <p class="lede-serif" style="margin: 30px auto 0;">The same techniques can produce either a diagnosis or a poem. What differs is whether the technique gets the last word.</p>
+    </div>
+    <div class="commitments-grid">
+      <article class="commit reveal">
+        <div class="num">Commitment 01</div>
+        <h3>One reduction, <em>many returns</em>.</h3>
+        <p>The system reduces the player to a single sentence — only the blank-fill answer is embedded. What returns is layered: a letter, a poem, an image, a QR code linking to a chain of strangers. <em>The asymmetry is the ethics.</em></p>
+      </article>
+      <article class="commit reveal">
+        <div class="num">Commitment 02</div>
+        <h3>Silence is recorded, <em>not erased</em>.</h3>
+        <p>A middle dot (·) is the system's sentinel for intentional silence — at journals, at letter replies. Silence passes through the same pipeline as speech, but is rendered minimally. <em>The unquantifiable gets a place in the schema.</em></p>
+      </article>
+      <article class="commit reveal">
+        <div class="num">Commitment 03</div>
+        <h3>The artifact resists <em>its own engine</em>.</h3>
+        <p>The talisman, the gallery card, the QR letter all return to the player stripped of the labels that produced them. <em>The classification engine produces an object that can no longer be classified.</em></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 07 · THE BLANK & THE CARD ========== -->
+<section class="cards" id="circuit">
+  <div class="container cards-head">
+    <span class="chapter-tag">Part II · The System</span>
+    <span class="section-label">07 — The Blank · The Match · The Card</span>
+    <h2 class="section-title">One reduction.<br/><em>Many returns.</em></h2>
+    <p>The system reduces the player to a single sentence — only the blank-fill answer is embedded. <em>I often ___ .</em> What returns is layered: a stranger's letter, a poem matched by category, an atmospheric image generated from the positive reframe of the player's primary defense, and a QR code linking to a chain of strangers. The asymmetry is the ethics. Reduction-as-routing pairs with response-as-abundance.</p>
+  </div>
+  <div class="cards-rail">
+    <div class="card-tile reveal"><img src="asset/card1.png" alt="Talisman card 1" /></div>
+    <div class="card-tile reveal"><img src="asset/card2.png" alt="Talisman card 2" /></div>
+    <div class="card-tile reveal"><img src="asset/card3.png" alt="Talisman card 3" /></div>
+    <div class="card-tile reveal"><img src="asset/card4.png" alt="Talisman card 4" /></div>
+    <div class="card-tile reveal"><img src="asset/Oraclecard.jpg" alt="Oracle cards" /></div>
+  </div>
+
+  <aside class="aside reveal">
+    <span class="aside-tag">6d · The Blank · A Note on Reduction</span>
+    <h3>Why <em>only one sentence</em> is embedded.</h3>
+    <p>Not the behavior log. Not the narrative log. Not the conversation transcript. Only the blank-fill answer.</p>
+    <p>First, embedding the full transcript would let the system match on the texture of expression — vocabulary, syntax, length — which would tend to pair eloquent players with eloquent players, and quiet players with quiet players, in ways unrelated to what the project is actually about.</p>
+    <p>Second, the blank fill is the only point in the game at which the player has spoken unmediated: not in response to a card, not in conversation with the LLM, not navigating a space. <em>The blank is the player's own line.</em></p>
+  </aside>
+
+  <div class="figure-pair reveal">
+    <figure>
+      <img src="asset/codebook.png" alt="The 28-item defense codebook" />
+      <figcaption>Fig. 6.1 — <em>The codebook.</em> Twenty-eight defenses, drawn from Vaillant, Cramer, the DSQ-60, and the DMRS-SR-30 — re-tagged for adaptive intelligence rather than pathology.</figcaption>
+    </figure>
+    <figure>
+      <img src="asset/matchflow.png" alt="Match flow — from blank-fill to letter, poem, card" />
+      <figcaption>Fig. 6.2 — <em>The match flow.</em> One sentence, embedded into 3,072 dimensions, becomes the player's address — and a stranger's letter arrives.</figcaption>
+    </figure>
+  </div>
+
+  <!-- Vaillant 4 levels -->
+  <div class="vaillant reveal">
+    <p class="lede-serif" style="text-align: center; margin: 0 auto 30px;">Above the twenty-eight, Vaillant's <em>four-level</em> grouping is preserved as meta-organization — but never as a moral ladder.</p>
+    <table>
+      <tbody>
+        <tr><td>Mature</td><td>Anticipation · Affiliation · Altruism · Humor · Self-Assertion · Sublimation · Suppression</td></tr>
+        <tr><td>Neurotic</td><td>Displacement · Intellectualization · Isolation of Affect · Reaction Formation · Repression</td></tr>
+        <tr><td>Immature</td><td>Acting Out · Apathetic Withdrawal · Devaluation · Idealization · Passive Aggression · Projection · Rationalization</td></tr>
+        <tr><td>Psychotic</td><td>Denial · Dissociation · Omnipotence · Splitting</td></tr>
+      </tbody>
+    </table>
+    <p class="body-prose" style="margin: 24px auto 0; text-align: center; max-width: 760px; font-family: var(--sans); font-weight: 300; font-size: 13px; line-height: 1.7; color: var(--ink-mute);">Mature defenses are not <em>better</em> than neurotic ones in any moral sense. They describe different shapes that have been adaptive in different contexts. The level appears in metadata, not in any output that reaches the player.</p>
+  </div>
+
+  <!-- Match four steps -->
+  <div class="container" style="margin-top: 80px;">
+    <p class="lede-serif" style="text-align: center; max-width: 720px; margin: 0 auto;">The match runs in <em>four steps</em>.</p>
+  </div>
+  <div class="match-steps reveal">
+    <div class="match-step">
+      <div class="ms-num">Step 01</div>
+      <h4>Lookup</h4>
+      <p>The system retrieves the player's blank-fill row — answer, embedding, defense.</p>
+    </div>
+    <div class="match-step">
+      <div class="ms-num">Step 02</div>
+      <h4>Filter</h4>
+      <p>It queries the seed pool for active rows in the same defense category, excluding the player's own session and any letter whose blank answer is identical.</p>
+    </div>
+    <div class="match-step">
+      <div class="ms-num">Step 03</div>
+      <h4>Rank</h4>
+      <p>It cosine-ranks within the filtered set and retains the top five.</p>
+    </div>
+    <div class="match-step">
+      <div class="ms-num">Step 04</div>
+      <h4>Pick</h4>
+      <p>Among the top five, one is selected at random. The randomness inside the similarity bracket is deliberate — it preserves the pluralism of possible mirrors.</p>
+    </div>
+  </div>
+  <p class="lede-serif" style="text-align: center; max-width: 760px; margin: 50px auto 0; font-size: clamp(18px, 1.8vw, 22px); color: var(--ink-dim);">Self-match prevention is enforced at two layers. Pinning is permanent: <em>the first match is the only match. There is no shopping.</em></p>
+
+  <!-- Pop-up Variant aside -->
+  <aside class="aside reveal" style="margin-top: 70px;">
+    <span class="aside-tag">9 · The Pop-Up Variant</span>
+    <h3>The talisman <em>leaves the screen</em>.</h3>
+    <p>For exhibition contexts, the same talisman is rendered as a printable PDF — two A6 portrait pages, page one carrying the image alone, page two the poem, the player's reply, and the QR. The pop-up variant has been used in installation events as a take-home object: <em>the artifact leaves the screen and joins the world it was made for.</em></p>
+  </aside>
+</section>
+
+<!-- ========== 08 · LETTERS / VIRTUAL COMMUNITY ========== -->
+<section class="letters" id="letters">
+  <div class="container">
+    <div class="grid">
+      <div class="letters-media reveal">
+        <img src="asset/virtualcommunity_card.png" alt="A letter from a stranger — the Infinity Wall" />
+      </div>
+      <div class="body-prose">
+        <span class="chapter-tag">Part II · The System</span>
+        <span class="section-label">08 — A Stranger's Hand · The Infinity Wall</span>
+        <h2 class="section-title">Witnessed by someone you will <em>never meet</em>.</h2>
+        <p>What the player receives is not generated text. It is a letter — already written, in human hand, by another person. Either by one of the seed authors, or by a previous player who chose to share their reply.</p>
+        <p>The letter arrives with three companions: a tag drawn from the codebook (<em>creating quiet space between feeling and action</em>), a short framing message, and a card image from the oracle deck. A QR code links to a unique letter URL the player can return to, share, or pass on.</p>
+        <p>The community is not a forum. It has no profiles, no follows, no comments, no engagement metrics. Structurally, it is closer to a postal system than a social network — a system in which letters move from one address to another, with no return path, and no public broadcast. The lineage is older than the internet:</p>
+        <p><strong>Postcrossing</strong> — asymmetric postcard exchange. The person you write to is never the person who writes to you.<br/><strong>The Kula Ring</strong> — Trobriand circulation of valuable objects through a network of islands. The objects are never owned; they are held briefly, then passed on.<br/><strong>TimeBanking</strong> — Edgar Cahn's mutual-aid hours. My hour is not worth less than yours.</p>
+        <blockquote>
+          Not relief from pain, but the smaller and stranger thing of finding that one's pattern has been shared — and that someone who shared it found a different way to write about it.
+        </blockquote>
+      </div>
+    </div>
+
+    <figure class="figure reveal" style="padding: 0;">
+      <img src="asset/silence.png" alt="A field of dots — the silence of strangers" />
+      <figcaption>Fig. 6.4 — <em>The silence of strangers.</em> Each point is a letter; each letter is a person who chose to write rather than to speak.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ========== 09 · META-RECOGNITION (Four-stage spiral) ========== -->
+<section class="spiral" id="meta">
+  <div class="container">
+    <div class="spiral-head">
+      <span class="chapter-tag">Part II · The System</span>
+      <span class="section-label">09 — Phase 03 · Meta-Recognition</span>
+      <h2 class="section-title">A spiral, <em>not a staircase</em>.</h2>
+      <p class="lede-serif">The third phase happens after the player closes the letter, holds the card, and goes back into their life. The hope is not that the game has changed them — but that the game has given them an angle from which to notice something they would otherwise have walked past.</p>
+    </div>
+    <div class="stages">
+      <div class="stage reveal">
+        <div class="stage-num">Stage 01</div>
+        <div class="stage-name">Protection Pattern</div>
+        <p>The defense, doing its work — successfully, in the sense of keeping the person stable. But the person is inside it without knowing it is there.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-num">Stage 02</div>
+        <div class="stage-name">Recognition</div>
+        <p>The pattern becomes visible as a pattern. The person sees, perhaps for the first time, that there is a shape to how they handle a kind of situation. Not yet revision. Only seeing.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-num">Stage 03</div>
+        <div class="stage-name">Safe Exposure</div>
+        <p>With the pattern recognized, a small risk becomes possible — to say a sentence they would not have said, to stay in a room they would have left. Safe in the sense that the person can choose its dose.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-num">Stage 04</div>
+        <div class="stage-name">Connection</div>
+        <p>The exposure, when it lands, produces something the protection pattern was unable to produce: a moment of being met. Not always. Not reliably. But possibly. And once it has happened once, the person knows it is possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 09b · POP-UP OPPORTUNITIES ========== -->
+<section class="popup" id="popup">
+  <div class="container">
+    <div class="popup-head">
+      <span class="chapter-tag">Part III · Reflection</span>
+      <span class="section-label">09b — Pop-Up Opportunities</span>
+      <h2 class="section-title">A room that <em>leaves the screen</em>.</h2>
+      <p class="lede-serif" style="margin: 30px auto 0;">The White Room is being staged as a series of pop-up exhibitions — small physical rooms set up in galleries, schools, libraries, and public spaces — so that the moment of being witnessed by a stranger can also become a moment of standing in a room with one.</p>
+    </div>
+
+    <div class="popup-media-row reveal">
+      <figure class="popup-media">
+        <img src="asset/popup1.gif" alt="Pop-up exhibition — physical instantiation of The White Room" />
+        <figcaption>Fig. 9.1 — The room, instantiated.</figcaption>
+      </figure>
+      <figure class="popup-media">
+        <img src="asset/popupdesk.png" alt="Pop-up desk — printed talisman, letter, and QR" />
+        <figcaption>Fig. 9.2 — The desk · printed talisman, letter, QR.</figcaption>
+      </figure>
+    </div>
+
+    <div class="popup-body body-prose reveal">
+      <p>The digital game ends with a talisman the player carries out — a card, a poem, a stranger's letter. The pop-up extends that gesture into the room itself: the printed talisman becomes a take-home object, the letter wall becomes a physical wall, and the stranger's hand becomes — for a moment — a body in the same space.</p>
+      <p>Each pop-up is small by design. A single white room. A printer. A wall on which letters accumulate over the duration of the show. A QR that links a paper letter back to its digital lineage, and a digital letter back to the place where it was first printed.</p>
+      <p>The pop-up is not a marketing extension of the game. It is the inverse instantiation of it — the same architecture, made physical, so that the asymmetric exchange between strangers can briefly share a floor.</p>
+      <ul class="popup-list">
+        <li><strong>Galleries</strong>The room as installation — a single white interior, a deck on a plinth, a wall of letters that grows for the run of the show.</li>
+        <li><strong>Schools &amp; Studios</strong>Workshop format — students play a session, then write the letter that the next student will receive.</li>
+        <li><strong>Libraries &amp; Reading Rooms</strong>Quiet, slow, single-seat versions — closer to a confessional than to an exhibit.</li>
+        <li><strong>Public Spaces</strong>Pop-up booths in transit halls and lobbies — five-minute sessions, printed talisman, paper letter mailed onward.</li>
+      </ul>
+      <blockquote style="margin-top: 30px;">
+        The artifact leaves the screen and joins the world it was made for.
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 10 · CLOSING ========== -->
+<section class="hope" id="closing">
+  <div class="container">
+    <span class="chapter-tag">Part III · Reflection</span>
+    <span class="section-label">10 — Closing</span>
+    <h2 class="section-title">I do not believe this project<br/><em>saves anyone</em>.</h2>
+    <div class="lines">
+      <p>We are classified, all of us, every day, by systems that operate without our full knowing. The challenge is not to refuse the classification — refusal is rarely available — but to find inside the classification a small space in which something else can happen.</p>
+      <p>A space in which a stranger can write to us, in language, about a thing we did not realize was shared. A space in which our reply can travel onward, addressed not to anyone in particular, available to whoever the system finds next. A space in which an image of our pattern's adaptive face is given back to us — not as a name, but as a small atmospheric thing we can carry.</p>
+      <p>This is a small space. It is not the whole answer. But it is a real space, and it is the space The White Room tries to build.</p>
+    </div>
+    <p class="signoff">I often ___ .<br/>And we all need each other every time.</p>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="cta">
+  <div class="container">
+    <h2>Enter <em>the room</em>.</h2>
+    <p>A single session. Two to twenty minutes. One sentence at the end — and a card you carry out.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://twr-final.vercel.app/" target="_blank" rel="noopener">Play Now</a>
+      <a class="btn" href="https://www.jaycejungseokim.com" target="_blank" rel="noopener">Designer Site</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REFERENCES ========== -->
+<section class="refs">
+  <div class="container">
+    <div class="refs-head">
+      <span class="chapter-tag">Part III · Reflection</span>
+      <span class="section-label">References — A Selection</span>
+    </div>
+    <ul class="refs-grid">
+      <li>Barrett, L. F. (2017). <em>How Emotions Are Made: The Secret Life of the Brain</em>. Houghton Mifflin Harcourt.</li>
+      <li>Brown, B. (2012). <em>Daring Greatly</em>. Gotham Books.</li>
+      <li>Bruner, J. (1990). <em>Acts of Meaning</em>. Harvard University Press.</li>
+      <li>Cahn, E. S. (2004). <em>No More Throw-Away People: The Co-Production Imperative</em>. Essential Books.</li>
+      <li>Cramer, P. (2006). <em>Protecting the Self: Defense Mechanisms in Action</em>. The Guilford Press.</li>
+      <li>Ekman, P. (1992). An argument for basic emotions. <em>Cognition &amp; Emotion</em>, 6(3–4), 169–200.</li>
+      <li>Freud, A. (1936). <em>The Ego and the Mechanisms of Defence</em>. International Universities Press.</li>
+      <li>Jung, C. G. (1959). <em>Aion: Researches into the Phenomenology of the Self</em>. Princeton University Press.</li>
+      <li>Malinowski, B. (1922). <em>Argonauts of the Western Pacific</em>. Routledge &amp; Kegan Paul.</li>
+      <li>Miller, L. (2020). <em>Why Fish Don't Exist</em>. Simon &amp; Schuster.</li>
+      <li>Murray, H. A. (1943). <em>Thematic Apperception Test Manual</em>. Harvard University Press.</li>
+      <li>Plutchik, R. (1980). <em>Emotion: A Psychoevolutionary Synthesis</em>. Harper &amp; Row.</li>
+      <li>Shklovsky, V. (1917/1965). Art as technique. In <em>Russian Formalist Criticism</em> (pp. 3–24). Univ. Nebraska Press.</li>
+      <li>Vaillant, G. E. (1992). <em>Ego Mechanisms of Defense</em>. American Psychiatric Press.</li>
+      <li>White, M., &amp; Epston, D. (1990). <em>Narrative Means to Therapeutic Ends</em>. W. W. Norton.</li>
+      <li>Zuboff, S. (2019). <em>The Age of Surveillance Capitalism</em>. PublicAffairs.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== CODA · WE ALL NEED EACH OTHER ========== -->
+<section class="coda" id="coda">
+  <div class="container">
+    <p class="coda-line reveal">I often <em>___</em> .<br/>And we all <em>need each other</em> every time.</p>
+    <p class="coda-meta">The White Room — Coda</p>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="row">
+    <div>The White Room © 2026 · Jayce Jungseo Kim</div>
+    <div>Columbia GSAPP · CDP · Advisor — Chris Woebken</div>
+    <div>
+      <a href="https://twr-final.vercel.app/" target="_blank" rel="noopener">Play</a> ·
+      <a href="https://www.jaycejungseokim.com" target="_blank" rel="noopener">Designer</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // nav background on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    var onScroll = function () {
+      if (window.scrollY > 40) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  // reveal on scroll
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  // hero trailer · force-play fallback (autoplay can be blocked under file:// or strict policies)
+  (function () {
+    var frame = document.getElementById('heroTrailer');
+    if (!frame) return;
+    var send = function (func) {
+      try {
+        frame.contentWindow.postMessage(
+          JSON.stringify({ event: 'command', func: func, args: [] }),
+          '*'
+        );
+      } catch (e) {}
+    };
+    var kick = function () {
+      send('mute');
+      send('playVideo');
+    };
+    // first try shortly after load
+    window.addEventListener('load', function () { setTimeout(kick, 600); });
+    // again on first user gesture (covers file:// and strict autoplay blocks)
+    var fired = false;
+    var onFirst = function () {
+      if (fired) return; fired = true;
+      kick();
+      window.removeEventListener('pointerdown', onFirst, true);
+      window.removeEventListener('keydown', onFirst, true);
+      window.removeEventListener('scroll', onFirst, true);
+      window.removeEventListener('touchstart', onFirst, true);
+    };
+    window.addEventListener('pointerdown', onFirst, true);
+    window.addEventListener('keydown', onFirst, true);
+    window.addEventListener('scroll', onFirst, { capture: true, passive: true });
+    window.addEventListener('touchstart', onFirst, { capture: true, passive: true });
+  })();
+
+  // click-and-drag horizontal scroll on the talisman deck
+  (function () {
+    var rail = document.getElementById('deckRail');
+    if (!rail) return;
+    var isDown = false, startX = 0, startScroll = 0, moved = false;
+    rail.addEventListener('mousedown', function (e) {
+      isDown = true; moved = false;
+      startX = e.pageX - rail.offsetLeft;
+      startScroll = rail.scrollLeft;
+    });
+    rail.addEventListener('mouseleave', function () { isDown = false; });
+    rail.addEventListener('mouseup', function () { isDown = false; });
+    rail.addEventListener('mousemove', function (e) {
+      if (!isDown) return;
+      var x = e.pageX - rail.offsetLeft;
+      var dx = x - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      rail.scrollLeft = startScroll - dx;
+    });
+    rail.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    // wheel: translate vertical wheel into horizontal when hovering the rail
+    rail.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        rail.scrollLeft += e.deltaY;
+        e.preventDefault();
+      }
+    }, { passive: false });
+  })();
+
+  // smooth scroll for in-page anchors
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (id.length < 2) return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>

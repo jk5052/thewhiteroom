@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Heavy unused media (kept locally, not tracked)
+asset/intro.mov
+asset/intro_video.gif
+asset/present_1.pdf
+asset/cover.gif
+
+# Source / draft markdown (not part of the deployed site)
+TheWhiteRoomm.md
+the-white-room.md
+the-white-room-project.md
