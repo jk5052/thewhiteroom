@@ -1,0 +1,105 @@
+<svg width="100%" viewBox="0 0 720 760" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Defense Mechanisms — the DMRS hierarchy</title>
+<desc>Three categories (Mature, Neurotic, Immature) organized into seven hierarchical levels comprising twenty-eight defenses, after Perry (1990) and Di Giuseppe and Perry (2014). Dark museum styling.</desc>
+
+<defs>
+  <style>
+    .lbl-sm    { font-family: 'Work Sans', system-ui, sans-serif; font-weight: 400; fill: #a89c82; letter-spacing: 0.42em; text-transform: uppercase; }
+    .accent    { font-family: 'Work Sans', system-ui, sans-serif; font-weight: 400; fill: #c9a062; letter-spacing: 0.32em; text-transform: uppercase; }
+    .cat       { font-family: 'Work Sans', system-ui, sans-serif; font-weight: 500; fill: #c9a062; letter-spacing: 0.36em; text-transform: uppercase; }
+    .lvl       { font-family: 'Work Sans', system-ui, sans-serif; font-weight: 400; fill: #a89c82; letter-spacing: 0.30em; text-transform: uppercase; }
+    .lvl-name  { font-family: 'Instrument Serif', 'Times New Roman', serif; font-style: italic; font-weight: 400; fill: #e8dec8; }
+    .count     { font-family: 'Work Sans', system-ui, sans-serif; font-weight: 400; fill: #c9a062; }
+    .def       { font-family: 'Instrument Serif', 'Times New Roman', serif; font-style: italic; font-weight: 400; fill: #d6cab0; }
+    .foot      { font-family: 'Instrument Serif', 'Times New Roman', serif; font-style: italic; font-weight: 400; fill: #88806e; }
+  </style>
+</defs>
+
+<rect width="720" height="760" fill="#0a0907"/>
+
+<!-- Header -->
+<text x="360" y="40" text-anchor="middle" class="lbl-sm" font-size="10">F i g u r e &#160;&#160; 3 . 0</text>
+<line x1="312" y1="50" x2="408" y2="50" stroke="#9a7a45" stroke-width="0.5"/>
+<text x="360" y="80" text-anchor="middle" class="accent" font-size="13">The DMRS Hierarchy</text>
+<text x="360" y="102" text-anchor="middle" class="lbl-sm" font-size="9">3 Categories &#160;·&#160; 7 Levels &#160;·&#160; 28 Defenses</text>
+<text x="360" y="124" text-anchor="middle" class="foot" font-size="11" letter-spacing="0.04em">Perry, 1990 · Di Giuseppe &amp; Perry, 2014</text>
+
+<line x1="60" y1="146" x2="660" y2="146" stroke="#5a5043" stroke-width="0.5" stroke-dasharray="2 3"/>
+
+<!-- Category bracket: MATURE -->
+<text x="78" y="200" class="cat" font-size="10">Mature</text>
+<line x1="120" y1="162" x2="120" y2="238" stroke="#9a7a45" stroke-width="0.6"/>
+
+<!-- Row 1 · Mature · High Adaptive (8) -->
+<g>
+  <rect x="130" y="162" width="510" height="76" rx="2" fill="none" stroke="#9a7a45" stroke-width="0.7"/>
+  <text x="146" y="184" class="lvl" font-size="10">01 · High Adaptive</text>
+  <text x="624" y="184" text-anchor="end" class="count" font-size="11">8</text>
+  <text x="146" y="208" class="def" font-size="13">Affiliation · Altruism · Anticipation · Humor</text>
+  <text x="146" y="228" class="def" font-size="13">Self-Assertion · Self-Observation · Sublimation · Suppression</text>
+</g>
+
+<line x1="130" y1="250" x2="640" y2="250" stroke="#5a5043" stroke-width="0.4" stroke-dasharray="1 3"/>
+
+<!-- Category bracket: NEUROTIC -->
+<text x="74" y="320" class="cat" font-size="10">Neurotic</text>
+<line x1="120" y1="262" x2="120" y2="424" stroke="#9a7a45" stroke-width="0.6"/>
+
+<!-- Row 2 · Neurotic · Obsessional (3) -->
+<g>
+  <rect x="130" y="262" width="510" height="70" rx="2" fill="none" stroke="#9a7a45" stroke-width="0.7"/>
+  <text x="146" y="284" class="lvl" font-size="10">02 · Obsessional</text>
+  <text x="624" y="284" text-anchor="end" class="count" font-size="11">3</text>
+  <text x="146" y="314" class="def" font-size="13">Intellectualization · Isolation of Affect · Undoing</text>
+</g>
+
+<!-- Row 3 · Neurotic (4) -->
+<g>
+  <rect x="130" y="344" width="510" height="80" rx="2" fill="none" stroke="#9a7a45" stroke-width="0.7"/>
+  <text x="146" y="366" class="lvl" font-size="10">03 · Neurotic</text>
+  <text x="624" y="366" text-anchor="end" class="count" font-size="11">4</text>
+  <text x="146" y="392" class="def" font-size="13">Displacement · Dissociation</text>
+  <text x="146" y="412" class="def" font-size="13">Reaction Formation · Repression</text>
+</g>
+
+<line x1="130" y1="436" x2="640" y2="436" stroke="#5a5043" stroke-width="0.4" stroke-dasharray="1 3"/>
+
+<!-- Category bracket: IMMATURE -->
+<text x="74" y="572" class="cat" font-size="10">Immature</text>
+<line x1="120" y1="448" x2="120" y2="708" stroke="#9a7a45" stroke-width="0.6"/>
+
+<!-- Row 4 · Immature · Minor Image-Distorting (3) -->
+<g>
+  <rect x="130" y="448" width="510" height="62" rx="2" fill="none" stroke="#9a7a45" stroke-width="0.7"/>
+  <text x="146" y="470" class="lvl" font-size="10">04 · Minor Image-Distorting</text>
+  <text x="624" y="470" text-anchor="end" class="count" font-size="11">3</text>
+  <text x="146" y="496" class="def" font-size="13">Devaluation · Idealization · Omnipotence</text>
+</g>
+
+<!-- Row 5 · Immature · Disavowal (4) -->
+<g>
+  <rect x="130" y="520" width="510" height="62" rx="2" fill="none" stroke="#9a7a45" stroke-width="0.7"/>
+  <text x="146" y="542" class="lvl" font-size="10">05 · Disavowal</text>
+  <text x="624" y="542" text-anchor="end" class="count" font-size="11">4</text>
+  <text x="146" y="568" class="def" font-size="13">Denial · Projection · Rationalization · Autistic Fantasy</text>
+</g>
+
+<!-- Row 6 · Immature · Major Image-Distorting (3) -->
+<g>
+  <rect x="130" y="592" width="510" height="62" rx="2" fill="none" stroke="#9a7a45" stroke-width="0.7"/>
+  <text x="146" y="614" class="lvl" font-size="10">06 · Major Image-Distorting</text>
+  <text x="624" y="614" text-anchor="end" class="count" font-size="11">3</text>
+  <text x="146" y="640" class="def" font-size="13">Projective Identification · Splitting of Self-image · Splitting of Other's image</text>
+</g>
+
+<!-- Row 7 · Immature · Action (3) -->
+<g>
+  <rect x="130" y="664" width="510" height="62" rx="2" fill="none" stroke="#9a7a45" stroke-width="0.7"/>
+  <text x="146" y="686" class="lvl" font-size="10">07 · Action</text>
+  <text x="624" y="686" text-anchor="end" class="count" font-size="11">3</text>
+  <text x="146" y="712" class="def" font-size="13">Acting Out · Help-Rejecting Complaining · Passive Aggression</text>
+</g>
+
+<!-- Footer -->
+<line x1="60" y1="740" x2="660" y2="740" stroke="#5a5043" stroke-width="0.5" stroke-dasharray="2 3"/>
+</svg>

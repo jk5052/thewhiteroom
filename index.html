@@ -24,6 +24,9 @@
     --accent: #c9a062;        /* antique gold */
     --accent-deep: #9a7a45;   /* candlelit gold shadow */
     --accent-cool: #7a8a9a;
+    --ink-frame: #6b5436;
+    --ink-frame-dim: #3a2d1d;
+    --rec: #c0382a;
     --serif: 'Instrument Serif', 'Times New Roman', serif;
     --display: 'Instrument Serif', 'Times New Roman', serif;
     --sans: 'Work Sans', system-ui, sans-serif;
@@ -99,19 +102,19 @@
   }
   @media (max-width: 720px) { .nav { padding: 14px 20px; } .nav ul { display: none; } }
 
-  /* ---------- hero ---------- */
+  /* ---------- hero · cinematic ---------- */
   .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #000; }
   .hero-media {
     position: absolute; inset: 0;
     background-image: url('asset/1image.jpg');
     background-size: cover; background-position: center;
-    filter: brightness(0.45) contrast(1.05) saturate(0.85);
-    transform: scale(1.04);
+    filter: brightness(0.42) contrast(1.08) saturate(0.82);
+    transform: scale(1.06);
   }
   .hero-video {
     position: absolute; inset: 0; overflow: hidden;
     pointer-events: none; z-index: 1;
-    filter: brightness(0.42) contrast(1.05) saturate(0.85);
+    filter: brightness(0.40) contrast(1.08) saturate(0.82);
   }
   .hero-video iframe {
     position: absolute; top: 50%; left: 50%;
@@ -120,9 +123,12 @@
     min-height: 100vh; min-width: 177.78vh;
     border: 0; pointer-events: none;
   }
+  /* chiaroscuro vignette — heavier than before, theatrical edges */
   .hero::after {
-    content: ""; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at center, transparent 0%, rgba(10,9,7,0.55) 60%, var(--bg) 100%);
+    content: ""; position: absolute; inset: 0; z-index: 2;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 55%, transparent 0%, rgba(10,9,7,0.45) 55%, var(--bg) 100%),
+      linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 78%, rgba(0,0,0,0.7) 100%);
     transition: opacity 0.6s ease;
     pointer-events: none;
   }
@@ -130,10 +136,12 @@
   .hero:hover::after { opacity: 0.35; }
   .hero:hover .hero-inner { opacity: 0.18; }
   .hero:hover .scroll-cue { opacity: 0.25; }
+  .hero:hover .slate { opacity: 0.18; }
   .hero-inner {
-    position: relative; z-index: 2; text-align: center; padding: 0 24px; max-width: 1100px;
+    position: relative; z-index: 3; text-align: center; padding: 0 24px; max-width: 1240px;
     transition: opacity 0.6s ease;
   }
+  .hero .slate { transition: opacity 0.6s ease; }
   .hero-inner:hover { opacity: 0.18; }
 
   /* sound toggle (museum corner ornament) */
@@ -160,15 +168,22 @@
   @media (max-width: 720px) { .hero-sound { bottom: 22px; right: 18px; padding: 7px 12px; font-size: 8px; } }
 
   .hero .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
     font-family: var(--sans); font-weight: 400;
-    letter-spacing: 0.4em; text-transform: uppercase;
-    font-size: 11px; color: var(--ink-dim); margin-bottom: 32px;
+    letter-spacing: 0.42em; text-transform: uppercase;
+    font-size: 11px; color: var(--ink-dim); margin-bottom: 40px;
+  }
+  .hero .eyebrow::before,
+  .hero .eyebrow::after {
+    content: ""; display: inline-block; width: 28px; height: 1px;
+    background: var(--accent-deep);
   }
   .hero h1 {
     font-family: var(--serif); font-weight: 400;
-    font-size: clamp(64px, 12vw, 188px);
-    line-height: 0.94; letter-spacing: -0.01em;
+    font-size: clamp(72px, 14vw, 220px);
+    line-height: 0.88; letter-spacing: -0.02em;
     margin: 0; color: var(--ink);
+    text-shadow: 0 2px 60px rgba(0,0,0,0.4);
   }
   .hero h1 .light { font-style: italic; color: var(--accent); }
   .hero .lede {
@@ -749,6 +764,12 @@
     width: 100%; height: auto; display: block;
     background: #050507; border: 1px solid var(--line);
   }
+  .figure-pair.equal { max-width: 1440px; gap: 32px; }
+  .figure-pair.equal img {
+    aspect-ratio: 4 / 3; height: auto; object-fit: contain;
+    padding: 18px; background: #050507;
+  }
+  @media (max-width: 820px) { .figure-pair.equal img { aspect-ratio: 4 / 3; } }
   .figure-pair figcaption {
     margin-top: 14px; text-align: center;
     font-family: var(--sans); text-transform: uppercase;
@@ -1135,6 +1156,222 @@
   /* ---------- reveal ---------- */
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s ease; }
   .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ---------- editorial system · phase A — McQueen monograph ---------- */
+  .mark {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.42em;
+    font-size: 10px; color: var(--ink-mute);
+  }
+  .mark::before { content: "["; color: var(--accent-deep); margin-right: 2px; letter-spacing: 0; }
+  .mark::after  { content: "]"; color: var(--accent-deep); margin-left: 2px; letter-spacing: 0; }
+  .mark.gold,
+  .mark.gold::before,
+  .mark.gold::after { color: var(--accent); }
+
+  .hairline { display: block; height: 1px; border: 0; background: var(--accent-deep); margin: 28px auto; max-width: 80px; opacity: 0.65; }
+  .hairline.long { max-width: 220px; }
+
+  .dropcap > p:first-of-type::first-letter,
+  p.dropcap::first-letter {
+    font-family: var(--serif); font-weight: 400; font-style: normal;
+    float: left; font-size: 5.2em; line-height: 0.86;
+    padding: 0.04em 0.14em 0 0; color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .dropquote {
+    position: relative; margin: 96px auto;
+    padding: 0 24px 0 96px; max-width: 880px;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(24px, 2.6vw, 34px);
+    line-height: 1.45; color: var(--ink);
+  }
+  .dropquote::before {
+    content: "\201C";
+    position: absolute; left: -8px; top: -38px;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(200px, 18vw, 320px);
+    line-height: 1; color: var(--accent); opacity: 0.92;
+    pointer-events: none;
+  }
+  .dropquote cite {
+    display: block; margin-top: 22px; font-style: normal;
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.32em;
+    font-size: 10px; color: var(--ink-mute);
+  }
+  @media (max-width: 720px) {
+    .dropquote { padding: 0 16px 0 56px; margin: 64px auto; }
+    .dropquote::before { left: -4px; top: -22px; font-size: 140px; }
+  }
+
+  .painting {
+    position: relative; display: block; margin: 80px auto;
+    max-width: 520px; padding: 12px;
+    background: linear-gradient(180deg, #1a140d 0%, #0f0c08 100%);
+    border: 1px solid var(--ink-frame);
+    box-shadow:
+      0 70px 140px -30px rgba(0,0,0,0.95),
+      0 0 0 1px var(--ink-frame-dim) inset,
+      0 0 0 6px #0a0907,
+      0 0 0 7px var(--ink-frame);
+    transform: rotate(-0.4deg);
+    transition: transform 0.6s cubic-bezier(0.2,0.7,0.2,1);
+  }
+  .painting img { display: block; width: 100%; height: auto; filter: brightness(0.82) saturate(0.92) contrast(1.04); }
+  .painting figcaption {
+    position: absolute; left: 0; right: 0; bottom: -38px;
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.32em;
+    font-size: 9px; color: var(--ink-mute); text-align: center;
+  }
+  .painting:hover { transform: rotate(0deg) translateY(-2px); }
+  .painting.right { transform: rotate(0.6deg); margin-left: auto; margin-right: 8%; }
+  .painting.left  { transform: rotate(-0.6deg); margin-left: 8%; margin-right: auto; }
+
+  .editorial-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr 220px;
+    gap: 48px; align-items: start;
+    max-width: 1280px; margin: 0 auto; padding: 0 40px;
+  }
+  .editorial-row .er-margin { font-family: var(--sans); font-size: 11px; line-height: 1.7; color: var(--ink-mute); letter-spacing: 0.04em; }
+  .editorial-row .er-body { font-family: var(--sans); font-weight: 300; font-size: 16px; line-height: 1.78; color: var(--ink-dim); }
+  .editorial-row .er-body p { margin: 0 0 1.3em; }
+  .editorial-row .er-pull {
+    font-family: var(--serif); font-style: italic; font-size: 22px;
+    line-height: 1.4; color: var(--ink);
+    border-top: 1px solid var(--accent-deep); padding-top: 18px;
+  }
+  @media (max-width: 980px) {
+    .editorial-row { grid-template-columns: 1fr; gap: 28px; padding: 0 24px; }
+  }
+
+  .cinematic-title {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(72px, 14vw, 240px);
+    line-height: 0.88; letter-spacing: -0.015em;
+    color: var(--ink); margin: 0;
+  }
+  .cinematic-title em { font-style: italic; color: var(--accent); }
+  .cinematic-title.overflow { white-space: nowrap; }
+  @media (max-width: 720px) {
+    .cinematic-title.overflow { white-space: normal; font-size: clamp(56px, 14vw, 120px); }
+  }
+
+  .slate {
+    position: absolute; z-index: 4;
+    display: inline-flex; align-items: center; gap: 14px;
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.34em;
+    font-size: 9px; color: var(--ink-dim);
+  }
+  .slate .rec {
+    display: inline-block; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--rec);
+    box-shadow: 0 0 12px rgba(192,56,42,0.7);
+    animation: rec-blink 1.8s ease-in-out infinite;
+  }
+  @keyframes rec-blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .slate.tl { top: 28px; left: 32px; }
+  .slate.bl { bottom: 28px; left: 32px; }
+  .slate.tr { top: 28px; right: 32px; }
+  @media (max-width: 720px) {
+    .slate { font-size: 8px; letter-spacing: 0.28em; gap: 10px; }
+    .slate.tl, .slate.bl { left: 18px; }
+    .slate.tr { right: 18px; }
+  }
+
+  .letterbox::before, .letterbox::after {
+    content: ""; position: absolute; left: 0; right: 0;
+    z-index: 3; pointer-events: none; height: 64px;
+    background: linear-gradient(180deg, #000 10%, rgba(0,0,0,0) 100%);
+  }
+  .letterbox::before { top: 0; }
+  .letterbox::after { bottom: 0; transform: scaleY(-1); }
+  @media (max-width: 720px) {
+    .letterbox::before, .letterbox::after { height: 40px; }
+  }
+
+  @supports (animation-timeline: view()) {
+    .scroll-zoom {
+      animation: scroll-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    @keyframes scroll-zoom {
+      from { transform: scale(0.92); opacity: 0.6; letter-spacing: -0.04em; }
+      to   { transform: scale(1);    opacity: 1;   letter-spacing: -0.015em; }
+    }
+  }
+
+  /* chapter opener — full-width cinematic section head */
+  .chapter-opener {
+    text-align: center;
+    padding: 80px 24px 100px;
+    max-width: 1280px; margin: 0 auto;
+  }
+  .chapter-opener .mark { margin-bottom: 32px; }
+  .chapter-opener .cinematic-title {
+    margin: 0 auto;
+    font-size: clamp(64px, 11vw, 184px);
+  }
+  .chapter-opener .cinematic-title em { color: var(--accent); font-style: italic; }
+  .chapter-lede {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(20px, 2.2vw, 30px);
+    line-height: 1.45; color: var(--ink-dim);
+    max-width: 720px; margin: 32px auto 0;
+  }
+  .chapter-lede em { color: var(--accent); font-style: italic; }
+
+  /* weather strip — framed sequence */
+  .weather-frame {
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 40px;
+  }
+  .weather-frame .weather-head {
+    text-align: center; margin-bottom: 48px;
+  }
+  .weather-frame .weather-head .mark { display: inline-flex; }
+  .weather-frame .weather-head h3 {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(28px, 3.4vw, 44px); line-height: 1.2;
+    color: var(--ink); margin: 18px 0 0;
+  }
+  .weather-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  }
+  @media (max-width: 720px) { .weather-grid { grid-template-columns: 1fr; gap: 24px; } }
+  .weather-card {
+    position: relative;
+    background: linear-gradient(180deg, #15110b 0%, #0d0a07 100%);
+    border: 1px solid var(--ink-frame);
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.85), inset 0 0 0 1px var(--ink-frame-dim), inset 0 0 60px rgba(0,0,0,0.5);
+    padding: 56px 32px 36px;
+    text-align: center;
+  }
+  .weather-card .weather-num {
+    position: absolute; top: 18px; left: 0; right: 0;
+    font-family: var(--sans); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.42em;
+    font-size: 9px; color: var(--accent-deep);
+  }
+  .weather-card .glyph {
+    font-family: var(--serif); font-weight: 400; font-style: normal;
+    font-size: 84px; color: var(--accent); line-height: 1;
+    margin: 0 0 18px;
+  }
+  .weather-card .name {
+    font-family: var(--serif); font-style: italic; font-size: 20px;
+    color: var(--ink); margin-bottom: 14px;
+  }
+  .weather-card p {
+    font-family: var(--sans); font-weight: 300; font-size: 13px;
+    line-height: 1.75; color: var(--ink-dim); margin: 0;
+  }
 </style>
 </head>
 <body>
@@ -1155,7 +1392,7 @@
 </nav>
 
 <!-- ========== HERO ========== -->
-<header class="hero" id="top">
+<header class="hero letterbox" id="top">
   <div class="hero-media"></div>
   <div class="hero-video" aria-hidden="true">
     <iframe
@@ -1166,9 +1403,16 @@
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
       allowfullscreen></iframe>
   </div>
+  <div class="slate tl" aria-hidden="true">
+    <span class="rec"></span>
+    <span>The White Room &middot; Monograph &middot; Reel N&deg; 01</span>
+  </div>
+  <div class="slate bl" aria-hidden="true">
+    <span>Take 2026 &middot; Single Session &middot; 14 Min</span>
+  </div>
   <div class="hero-inner">
-    <div class="eyebrow">Columbia GSAPP · CDP · Spring 2026</div>
-    <h1>The <em class="light">White</em><br/>Room</h1>
+    <div class="eyebrow">Columbia GSAPP &middot; CDP &middot; Spring 2026</div>
+    <h1 class="scroll-zoom">The <em class="light">White</em><br/>Room</h1>
     <p class="lede">A single-session journaling RPG and computational tool for psychological reflection — built to critique the violence of quantification in emotion AI, by enacting that critique from the inside.</p>
     <div class="meta">
       <span>Behavioral Design</span>
@@ -1181,60 +1425,77 @@
   <div class="scroll-cue">Scroll</div>
   <button class="hero-sound" id="heroSound" type="button" aria-label="Toggle trailer sound">
     <span class="ico" aria-hidden="true">♪</span>
-    <span class="label-on">Sound · Off</span>
-    <span class="label-off">Sound · On</span>
+    <span class="label-on">Sound &middot; Off</span>
+    <span class="label-off">Sound &middot; On</span>
   </button>
 </header>
 
 <!-- ========== 01 · THE VIOLENCE OF QUANTIFICATION ========== -->
-<section class="opening" id="problem">
-  <div class="container">
-    <div class="grid">
-      <div>
-        <span class="chapter-tag">Part I · The Problem</span>
-        <span class="section-label">01 — The Violence of Quantification</span>
-        <h2 class="section-title">Systems classify you. <em>That classification is not you.</em></h2>
-        <p class="kicker">The language used to define you should be yours. Only then can you live in the world on your own terms.</p>
-      </div>
-      <div class="body-prose">
-        <p>In the dominant model of affective computing, emotion is treated as composable — a discrete vocabulary of basic feelings (fear, joy, sadness, anger, surprise, disgust) that combine like pigments to produce more complex states. <em>Fear plus Joy yields Desperation. Fear plus Sadness yields Misery.</em> The diagram looks like an equation. It looks like a chemistry textbook.</p>
-        <p>This logic — inherited through Paul Ekman's universal basic emotions and formalized in Robert Plutchik's wheel — has migrated, almost unmodified, into the architecture of contemporary emotion recognition. Facial expression APIs return softmax probabilities. Sentiment analyzers map text to scalar valences. Wearables produce heart-rate-variability scores annotated with affective inferences.</p>
-        <p>Each system asks the same question: <strong>what is this person feeling, and to what degree?</strong> And each system answers with a number, or a label, or both.</p>
-        <p>But there is a category of human experience that does not appear on this chart.</p>
-        <blockquote>
-          The violence is not in the act of measurement itself. It is in the assumption that what cannot be measured does not exist — and that what can be measured exists only in the form the measurement permits.
-        </blockquote>
-        <p>This is what I have come to call <em>the violence of quantification</em>. Han gets read as depression. Jeong gets read as attachment disorder. Liget gets read as aggression. The chart's blind spots are not neutral; they are productive. They produce a particular world — a world in which only certain feelings are real, only certain feelings have names, only certain feelings can be acted on.</p>
-      </div>
-    </div>
+<section class="opening chapter" id="problem">
 
-    <!-- weather words -->
-    <div class="weather reveal">
-      <div class="weather-word">
+  <!-- chapter opener -->
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 01 &middot; The Problem</span>
+    <h2 class="cinematic-title scroll-zoom">The <em>Violence</em><br/>of Quantification</h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">Systems classify you. <em>That classification is not you.</em><br/>The language used to define you should be yours.</p>
+  </div>
+
+  <!-- editorial body · dropcap on first paragraph -->
+  <div class="body-prose dropcap reveal" style="max-width: 780px; margin: 0 auto; padding: 0 40px;">
+    <p>To be quantified is not simply to be measured. <em>It is to be translated into a language one may not have chosen.</em></p>
+    <p>In many dominant models of affective computing, emotion is treated as composable: a discrete vocabulary of basic feelings — fear, joy, sadness, anger, surprise, disgust — that can be combined into more complex states. <em>Fear plus joy becomes desperation. Fear plus sadness becomes misery.</em> The diagram begins to resemble an equation, or a page from a chemistry textbook.</p>
+    <p>This logic draws from the tradition of universal basic emotions, most famously associated with Paul Ekman, and from taxonomic models such as Robert Plutchik's wheel of emotions. In contemporary emotion-recognition systems, this logic often reappears in computational form. Facial-expression APIs return probability distributions. Sentiment analyzers map language to scalar valence. Wearables produce heart-rate-variability scores accompanied by affective inference.</p>
+    <p>Each system asks a similar question: <strong>what is this person feeling, and to what degree?</strong><br />And each system answers with a number, a label, or both.</p>
+    <p>But there are forms of human experience that do not appear on the chart.</p>
+  </div>
+
+  <!-- giant drop-quote -->
+  <blockquote class="dropquote reveal">
+    The violence is not in measurement itself. It is in the assumption that what cannot be measured does not exist, and that what can be measured exists only in the form measurement permits. This is what I call <em>the violence of quantification</em>.
+    <cite>Section 01 &middot; The Problem</cite>
+  </blockquote>
+
+  <!-- continuing body -->
+  <div class="body-prose reveal" style="max-width: 780px; margin: 0 auto 100px; padding: 0 40px;">
+    <p>Culturally specific and relational affects are especially vulnerable to this reduction. Han risks being flattened into depression. Jeong risks being misread as attachment. Liget risks being reduced to aggression. But these translations are not neutral. They do not simply describe experience; <em>they reorganize it according to the system's available vocabulary.</em></p>
+    <p>The chart's blind spots are productive. They produce a particular world: <strong>one in which only certain feelings are real, only certain feelings have names, and only certain feelings can be acted upon.</strong></p>
+  </div>
+
+  <!-- weather strip — framed sequence -->
+  <div class="weather-frame reveal">
+    <div class="weather-head">
+      <span class="mark">Weather N&deg; 01 &mdash; 03 &middot; What Falls Through</span>
+      <h3>Not building blocks. <em style="font-style: italic; color: var(--accent);">Weather.</em></h3>
+    </div>
+    <div class="weather-grid">
+      <article class="weather-card">
+        <span class="weather-num">N&deg; 01</span>
         <div class="glyph">한</div>
-        <div class="name">han · 한</div>
+        <div class="name">han &middot; 한</div>
         <p>An accumulated grief that does not resolve into mourning; a longing braided with resentment that has no English single-word equivalent.</p>
-      </div>
-      <div class="weather-word">
+      </article>
+      <article class="weather-card">
+        <span class="weather-num">N&deg; 02</span>
         <div class="glyph">정</div>
-        <div class="name">jeong · 정</div>
+        <div class="name">jeong &middot; 정</div>
         <p>An affection that grows through proximity rather than declaration, attaching to people and places without ever quite naming itself.</p>
-      </div>
-      <div class="weather-word">
-        <div class="glyph">liget</div>
-        <div class="name">liget · Ilongot</div>
-        <p>A high-arousal collective energy directed outward — not Fear plus Joy, not anywhere on the wheel. Not a translation problem. A category problem.</p>
-      </div>
-    </div>
-
-    <div class="body-prose" style="margin-top: 60px;">
-      <p>None of these are emotions in the Plutchik sense. None of them can be added to or subtracted from anything else. <strong>They are not building blocks; they are weather.</strong></p>
-      <blockquote>
-        Until you make the unconscious conscious, it will direct your life and you will call it fate.
-        <cite>Carl Jung</cite>
-      </blockquote>
+      </article>
+      <article class="weather-card">
+        <span class="weather-num">N&deg; 03</span>
+        <div class="glyph" style="font-size: 56px; letter-spacing: 0.02em;">liget</div>
+        <div class="name">liget &middot; Ilongot</div>
+        <p>A high-arousal collective energy directed outward — not <em>Fear + Joy</em>, not anywhere on the wheel. Not a translation problem. A category problem.</p>
+      </article>
     </div>
   </div>
+
+  <!-- closing dropquote -->
+  <blockquote class="dropquote reveal" style="margin-top: 120px;">
+    Until you make the unconscious conscious, it will direct your life and you will call it fate.
+    <cite>Attributed to C. G. Jung &middot; paraphrased from <em>Aion</em> (1959) &middot; no verbatim source in the Collected Works</cite>
+  </blockquote>
+
 </section>
 
 <!-- ========== BLEED IMAGE: emotional ai ========== -->
@@ -1249,14 +1510,14 @@
 </figure>
 
 <!-- ========== 02 · RESEARCH QUESTIONS ========== -->
-<section class="rqs" id="questions">
+<section class="rqs chapter" id="questions">
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 02 &middot; The Problem</span>
+    <h2 class="cinematic-title scroll-zoom">Three Questions,<br/><em>One Wager</em></h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">Designing inside the apparatus is more honest than designing outside it — because the apparatus is what the player will encounter in everyday life.</p>
+  </div>
   <div class="container">
-    <div class="rqs-head">
-      <span class="chapter-tag">Part I · The Problem</span>
-      <span class="section-label">02 — Research Questions</span>
-      <h2 class="section-title">Three questions, <em>one wager</em>.</h2>
-      <p class="lede-serif">Designing inside the apparatus is more honest than designing outside it — because the apparatus is what the player will encounter in everyday life.</p>
-    </div>
     <div class="rqs-grid">
       <article class="rq reveal">
         <span class="rq-num">RQ 1</span>
@@ -1266,38 +1527,41 @@
       <article class="rq reveal">
         <span class="rq-num">RQ 2</span>
         <p class="rq-q">How can clinical psychological instruments — such as defense mechanisms — be translated into game mechanics?</p>
-        <p class="rq-body">Defense mechanisms were developed inside the room of psychoanalysis — Anna Freud, Vaillant, Cramer, the DSQ-60, the DMRS-SR-30. They were not designed for the inside of a game. The translation must preserve the clinical insight (defenses are adaptive intelligence, not pathology) while opening the form to play.</p>
+        <p class="rq-body">Defense mechanisms come from the room of psychoanalysis and clinical assessment — from Anna Freud's ego psychology to Vaillant's hierarchy, Cramer's developmental account, and later instruments such as the DSQ-60 and DMRS-SR-30. They were not designed for the inside of a game. How can clinical psychological frameworks — such as defense mechanisms — be translated into game mechanics?</p>
       </article>
       <article class="rq reveal">
         <span class="rq-num">RQ 3</span>
         <p class="rq-q">What kinds of recognition and consolation become possible through asymmetric, anonymous exchange between players?</p>
-        <p class="rq-body">Drawing on Postcrossing, the Melanesian Kula Ring, and Edgar Cahn's TimeBanking — what becomes possible when one person's pattern is paired, algorithmically and anonymously, with another person's letter? Not therapy. Not friendship. Something in between — being witnessed by someone you will never meet.</p>
+        <p class="rq-body">The project borrows structural lessons from Postcrossing, TimeBanking, and anthropological accounts of gift circulation: asymmetry, delayed reciprocity, and value that moves by being passed on. What becomes possible when one person's pattern is paired, algorithmically and anonymously, with another person's letter? Not therapy. Not friendship. Something in between — being witnessed by someone you will never meet.</p>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ========== 03 · MANIFESTO ========== -->
-<section class="manifesto" id="manifesto">
+<section class="manifesto chapter" id="manifesto">
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 03 &middot; Manifesto</span>
+    <h2 class="cinematic-title scroll-zoom">We do not <em>classify</em>.<br/>We make rooms to <em>interpret</em>.</h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">Defense as adaptive intelligence — the way we arrange the world into something we can live in.</p>
+  </div>
   <div class="container">
-    <span class="chapter-tag">Manifesto</span>
-    <span class="section-label">03 — Defense as Adaptive Intelligence</span>
-    <h2 class="section-title">We do not make games to <em>classify</em> people.<br/>We make rooms where people can <em>interpret</em> themselves.</h2>
     <div class="lines">
-      <p>The world is not fixed — it is arranged according to the blueprint of our mind, our defense mechanisms. The moment we understand that blueprint, we stop being mere residents of the world and become its designers.</p>
+      <p>The world is not simply given. It is arranged through the grammars we have learned to survive. The moment we understand that arrangement, we stop being mere residents of the world and become its designers.</p>
       <p>Defense is not deficiency. It is adaptive intelligence — the way we arrange the world into a form we can live in. <span class="strong">The avoidant person is a designer of distance. The intellectualizer is a designer of frames. The projector is a designer of locations.</span></p>
       <p>To recognize this design sense is to recognize the person — whether that person is oneself or someone else.</p>
     </div>
     <p class="pull">A system may classify us. It should not define us.</p>
     <div class="lines">
-      <p>We each paint the world in our own style — the style of our defense mechanisms. For some, it appears as a rough black-and-white noir; for others, a vivid comic. <span class="strong">What matters is knowing what your style is — because only then can you truly connect with others' worlds.</span></p>
+      <p>We each paint the world in our own style — the style of our defense mechanisms. For some, it appears as a rough black-and-white noir; for others, a vivid comic. <span class="strong">What matters is not naming the style once and for all, but noticing how it appears — when it protects, when it separates, when it asks to change.</span></p>
       <p>The White Room does not give the player a name for their style. It gives them a room to walk through, a card to draw, a stranger's letter to read, an image to take home. The player's style is what they will recognize, eventually, in the patterns of their own life — and what they will paint, in turn, into the lives of others.</p>
     </div>
   </div>
 </section>
 
 <!-- ========== POSITIONING DIAGRAMS ========== -->
-<div class="figure-pair reveal">
+<div class="figure-pair equal reveal">
   <figure>
     <img src="asset/Gameconcept.png" alt="Game concept positioning — Reflective Play" />
     <figcaption>Fig. 3.1 — <em>The concept lattice.</em> Where The White Room sits among reflective-play, projective tests, and journaling RPGs.</figcaption>
@@ -1309,39 +1573,44 @@
 </div>
 
 <!-- ========== 03a-2 · DEFENSE MECHANISM · A BRIEF DEFINITION ========== -->
-<section class="primer" id="defense-primer" style="padding: 140px 0 60px; background: var(--bg);">
-  <div class="container" style="max-width: 1080px;">
-    <div style="text-align: center; max-width: 760px; margin: 0 auto 50px;">
-      <span class="chapter-tag">Manifesto</span>
-      <span class="section-label">03a · cont. — What is a Defense Mechanism?</span>
-      <h2 class="section-title" style="margin-top: 18px;">A short <em>definition</em>.</h2>
-    </div>
+<section class="primer chapter" id="defense-primer" style="padding: 60px 0 60px; background: var(--bg);">
 
-    <figure class="figure plate reveal" style="margin: 0 auto 50px;">
-      <img src="asset/whatisdefenselevel_dmrs.svg" alt="The DMRS hierarchy — three categories (Mature, Neurotic, Immature), seven levels, twenty-eight defenses" />
-      <figcaption>Fig. 3.0 — <em>The DMRS hierarchy.</em> Three categories, seven levels — Perry's operationalization of Vaillant, kept as structure, refused as moral ladder.</figcaption>
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 03a &middot; Definition</span>
+    <h2 class="cinematic-title scroll-zoom">What protects us<br/><em>also shapes us</em>.</h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">A short definition of <em>defense mechanisms</em>: where the term comes from, how it has been structured, and why this project keeps the hierarchy without treating it as a moral ladder.</p>
+  </div>
+
+  <div class="container" style="max-width: 1080px;">
+    <figure class="figure reveal" style="margin: 0 auto 50px; padding: 0;">
+      <img src="asset/whatisdefenselevel_dmrs_gold.svg" alt="The DMRS hierarchy — three categories (Mature, Neurotic, Immature), seven levels" />
+      <figcaption>Fig. 3.0 — <em>The DMRS hierarchy.</em> Mature, neurotic, immature — three categories across seven levels.</figcaption>
     </figure>
 
-    <div class="body-prose reveal" style="max-width: 720px; margin: 0 auto;">
-      <p>A <strong>defense mechanism</strong> is the unconscious psychological strategy through which the mind protects itself from anxiety, internal conflict, or the parts of reality it cannot yet hold. The term enters psychology with Anna Freud (1936), is developed by George Vaillant, and is operationalized by J. Christopher Perry in the <em>Defense Mechanisms Rating Scales</em> (DMRS) — three categories (<em>mature, neurotic, immature</em>) organized into seven hierarchical levels, according to how much each defense distorts reality and how adaptive it is across a life.</p>
-      <p>In clinical literature the framework is usually diagnostic: defenses are read as symptoms, and the goal is to soften or replace them. This project takes the same vocabulary and re-tags it. Defenses are not deficits. They are <em>the shape of one's adaptation</em> — the way each person has arranged the world into something they can live in.</p>
-      <blockquote>
-        The avoidant person is a designer of distance. The intellectualizer is a designer of frames. The projector is a designer of locations.
-      </blockquote>
-      <p>The four levels remain in the system as metadata — never as a moral ladder, never returned to the player as a label.</p>
+    <div class="body-prose dropcap reveal" style="max-width: 780px; margin: 0 auto;">
+      <p>A <strong>defense mechanism</strong> is an unconscious psychological strategy through which the mind protects itself from anxiety, internal conflict, or parts of reality it cannot yet hold.</p>
+      <p>The term enters psychology through Anna Freud's work on the ego and the mechanisms of defense, and is later developed by George Vaillant, Phebe Cramer, and J. Christopher Perry. In Perry's <em>Defense Mechanisms Rating Scales</em> (DMRS), defenses are organized into three broad categories and seven hierarchical levels.</p>
+      <p>The White Room adapts this lineage into a twenty-eight-defense codebook. The hierarchy remains in the system as metadata — never as a moral ladder, never returned to the player as a label.</p>
+      <p>In clinical literature, defenses are often assessed as patterns of psychological functioning: how a person manages conflict, anxiety, feeling, and reality. This project re-tags the same vocabulary — not as deficit, but as <em>adaptation</em>.</p>
     </div>
+
+    <blockquote class="dropquote reveal">
+      The avoidant person is a designer of distance.<br/>The intellectualizer is a designer of frames.<br/>The projector is a designer of elsewhere.
+      <cite>Section 03a &middot; Definition</cite>
+    </blockquote>
   </div>
 </section>
 
 <!-- ========== 03b · AGAINST THE EXISTING SYSTEMS ========== -->
-<section class="contrast" id="against">
+<section class="contrast chapter" id="against">
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 03b &middot; Reversals</span>
+    <h2 class="cinematic-title scroll-zoom">Three Reversals,<br/><em>One Ethic</em></h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">The frame opposes itself to three default operations of contemporary emotion AI. These reversals are the operational ethics of the project.</p>
+  </div>
   <div class="container">
-    <div class="contrast-head">
-      <span class="chapter-tag">Manifesto</span>
-      <span class="section-label">03b — Against the Existing Systems</span>
-      <h2 class="section-title">Three reversals,<br/><em>one ethic</em>.</h2>
-      <p class="lede-serif" style="margin: 30px auto 0;">The frame opposes itself to three default operations of contemporary emotion AI. These reversals are the operational ethics of the project.</p>
-    </div>
     <div class="contrast-rows reveal">
       <div class="contrast-row">
         <div class="from">Diagnosis</div>
@@ -1364,19 +1633,19 @@
 </section>
 
 <!-- ========== 03c · FOUR APPROACHES → REFLECTIVE PLAY ========== -->
-<section class="approaches" id="approaches">
+<section class="approaches chapter" id="approaches">
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 03c &middot; Theoretical Frame</span>
+    <h2 class="cinematic-title scroll-zoom">Four Traditions,<br/><em>One Mode of Play</em></h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">The project sits at the intersection of four traditions, each providing one structural commitment.</p>
+  </div>
   <div class="container">
-    <div class="approaches-head">
-      <span class="chapter-tag">Theoretical Frame</span>
-      <span class="section-label">03c — Reflective Play as a Frame</span>
-      <h2 class="section-title">Four traditions,<br/><em>one mode of play</em>.</h2>
-      <p class="lede-serif" style="margin: 30px auto 0;">The project sits at the intersection of four traditions, each providing one structural commitment.</p>
-    </div>
     <div class="approaches-grid reveal">
       <article class="approach">
         <span class="approach-tag">Psychoanalysis</span>
         <h3>The defense as adaptive intelligence.</h3>
-        <p>From Freud's original taxonomy through Anna Freud's <em>The Ego and the Mechanisms of Defence</em> to Vaillant's developmental hierarchy and Cramer's empirical operationalization — the mind protects itself, often without the self knowing, through patterned operations on perception, memory, and feeling.</p>
+        <p>From Freud's early formulations through Anna Freud's systematization in <em>The Ego and the Mechanisms of Defence</em> to Vaillant's developmental hierarchy and Cramer's empirical operationalization — the mind protects itself, often without the self knowing, through patterned operations on perception, memory, and feeling.</p>
       </article>
       <article class="approach">
         <span class="approach-tag">Social-Cognitive</span>
@@ -1386,7 +1655,7 @@
       <article class="approach">
         <span class="approach-tag">Projective Hypothesis</span>
         <h3>The card withholds; the player gives.</h3>
-        <p>Murray and Morgan's TAT (1935): ambiguous stimuli call forth the structures of the perceiver's interior life. The rooms, oracle cards, LLM's reflective questions, and the closing blank-fill all function as projective surfaces. The player completes them, and in completing them, reveals.</p>
+        <p>Murray and Morgan's TAT (1935): ambiguous stimuli call forth the structures of the perceiver's interior life. The rooms, oracle cards, LLM's reflective questions, and the closing blank-fill all function as projective surfaces. The player completes them, and in completing them, leaves a trace.</p>
       </article>
       <article class="approach">
         <span class="approach-tag">Constructivist · Narrative</span>
@@ -1394,19 +1663,19 @@
         <p>From Bruner's <em>Acts of Meaning</em> through White and Epston's narrative therapy: the therapeutic act is not the imposition of a label but the re-authoring of a story. <em>"I sit by the window often"</em> is more useful than <em>avoidant</em>. The narrative is what gets to be revised. The label only freezes.</p>
       </article>
     </div>
-    <p class="approaches-converge reveal">These four converge in what I call <em>Reflective Play</em> — a mode of interaction in which game mechanics function as psychological interfaces, behavioral data feeds spatial feedback, and a computational system stages the conditions under which a player can recognize their own patterns without being told what those patterns are.</p>
+    <p class="approaches-converge reveal">These four converge in what I call <em>Reflective Play</em>: a mode of interaction in which game mechanics function as psychological interfaces, and behavioral data shapes what the system returns to the player. The system stages the conditions under which a player can recognize their own patterns — without being told what those patterns are.</p>
   </div>
 </section>
 
 <!-- ========== 03d · PRECEDENTS · PROJECTION AND THE SINGLE VERB ========== -->
-<section class="precedents" id="precedents">
+<section class="precedents chapter" id="precedents">
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 03d &middot; Precedents</span>
+    <h2 class="cinematic-title scroll-zoom">What We Inherit,<br/><em>What We Depart From</em></h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">The project draws on three lineages — the projective surface, the journaling RPG, and the social-psychological app — and takes from each only what serves the player who does not yet know themselves.</p>
+  </div>
   <div class="container">
-    <div class="precedents-head">
-      <span class="chapter-tag">Precedents</span>
-      <span class="section-label">03d — Projection · The Single Verb · Adjacent Products</span>
-      <h2 class="section-title">What we inherit,<br/><em>what we depart from</em>.</h2>
-      <p class="lede-serif" style="margin: 30px auto 0;">The project draws on three lineages — the projective surface, the journaling RPG, and the social-psychological app — and takes from each only what serves the player who does not yet know themselves.</p>
-    </div>
 
     <!-- A. Projection -->
     <span class="sub">A · The Projective Surface</span>
@@ -1418,7 +1687,7 @@
       <div class="body-prose">
         <p>Henry Murray and Christiana Morgan's <em>Thematic Apperception Test</em> (1935) established a single methodological claim that this project takes seriously: ambiguous stimuli call forth the structures of the perceiver's interior life. Show a person an unclear scene, ask them what is happening, and the answer they give will be patterned — and the pattern will be theirs.</p>
         <p>The same logic underwrites the journaling RPG, where the player narrates an interior in response to a fictional one. <strong>Indirect self-confession.</strong> The mask of fiction is what makes the truth speakable. The player describes a character; the description is, quietly, also a description of the player.</p>
-        <p>The White Room treats every layer of the game as a projective surface — the rooms themselves, the oracle cards, the LLM's reflective questions, the closing blank-fill. The player completes them, and in completing them, reveals.</p>
+        <p>The White Room treats every layer of the game as a projective surface — the rooms themselves, the oracle cards, the LLM's reflective questions, the closing blank-fill. The player completes them, and in that completion, a pattern becomes available for reflection.</p>
         <blockquote>The more the surface withholds, the more the player gives.</blockquote>
       </div>
     </div>
@@ -1437,7 +1706,7 @@
         <div class="game">Until Dawn</div>
         <div class="verb">Survive</div>
         <p class="question">What if you could save them?</p>
-        <p class="note">The game of branching peril. Choice as the difference between living and dead.</p>
+        <p class="note">The game of branching peril. Choice as the difference between life and death.</p>
       </article>
       <article class="verb-card us">
         <div class="game">The White Room</div>
@@ -1468,7 +1737,7 @@
         <ul>
           <li>Anonymous emotional support platform.</li>
           <li>Crowdsourced cognitive reappraisal — strangers helping strangers reframe.</li>
-          <li>Validated in an RCT to improve depression-related outcomes.</li>
+          <li>A precursor was evaluated in a randomized trial of web-based, crowdsourced cognitive reappraisal — showing improvements in depression-related outcomes (Morris et al., 2015).</li>
           <li>Asymmetric exchange: the helper and the helped are not the same person.</li>
         </ul>
         <p class="product-note">The architecture closest to The White Room's letter system. Where Koko trades reappraisals as text, this project trades reappraisals as letters, poems, and atmospheric images.</p>
@@ -1481,16 +1750,14 @@
 </section>
 
 <!-- ========== 04 · THE FIVE ROOMS ========== -->
-<section class="rooms" id="rooms">
+<section class="rooms chapter" id="rooms">
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 04 &middot; The System</span>
+    <h2 class="cinematic-title scroll-zoom">Five Rooms,<br/><em>One Passage</em></h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">The escape-room scaffold provides a constrained spatial experience, a logic of obstacles and resolution, and a familiar grammar of clue, hesitation, and recognition — repurposed for psychological rather than puzzle-logical content. The rooms are spaces, not themes: familiar interior architectures, defamiliarized.</p>
+  </div>
   <div class="container">
-    <div class="rooms-head">
-      <div>
-        <span class="chapter-tag">Part II · The System</span>
-        <span class="section-label">04 — The Five Rooms</span>
-        <h2 class="section-title">Five rooms,<br/><em>one passage</em>.</h2>
-      </div>
-      <p>The escape-room scaffold provides three affordances: a constrained spatial experience to move through, a logic of obstacles and resolution that licenses interaction, and a familiar grammar of clue, hesitation, and recognition — repurposed for psychological rather than puzzle-logical content. The rooms are spaces, not themes. They represent familiar interior architectures, defamiliarized.</p>
-    </div>
 
     <figure class="figure tight reveal" style="padding: 0;">
       <img src="asset/Userjourney1.png" alt="User journey — three phases of The White Room" />
@@ -1507,7 +1774,7 @@
           <tr><td>1</td><td>Landing / Intro</td><td>Begins</td><td>Generates session ID, initializes state</td></tr>
           <tr><td>2</td><td>Rooms 1–5</td><td>Explores 3D rooms, makes constrained choices, writes journals between rooms</td><td>Logs each choice with three-axis labels (metaphors / operations / motifs), VAD coordinates, defense tags</td></tr>
           <tr><td>3</td><td>Conversation</td><td>Holds a six-turn dialogue with an LLM voice</td><td>Conditions on a unified defense profile and a film-stimulus stem</td></tr>
-          <tr><td>4</td><td>Sealing · Blank Fill</td><td>Completes three blank-fill sentences — drawn from a templated pool of ten — as a closing ritual before the letter arrives</td><td>Stores all three in <em>final_reflections</em>; embeds the routing one at 3,072 dims</td></tr>
+          <tr><td>4</td><td>Sealing · Blank Fill</td><td>Completes three blank-fill sentences — drawn from a templated pool of ten — as a closing ritual before the letter arrives</td><td>Stores all three in <em>final_reflections</em>; embeds the designated routing sentence at 3,072 dims</td></tr>
           <tr><td>5</td><td>Letter</td><td>Receives a stranger's letter matched on the routing sentence; writes a reply, or holds silence</td><td>Routes by defense category + cosine similarity; the reply seeds the next stranger's letter</td></tr>
           <tr><td>6</td><td>Card</td><td>Receives their own talisman — image, poem, QR</td><td>Generates the image, matches the poem, encodes the QR</td></tr>
           <tr><td>7</td><td>Virtual Community Gallery</td><td>Returns to the Infinity Wall</td><td>Renders shared letters in 3D space</td></tr>
@@ -1517,43 +1784,38 @@
 
     <div class="rooms-grid">
       <a class="room reveal" href="#">
-        <img src="asset/r1_pic.png" alt="Room 1 — Living Room" />
+        <img src="asset/r1_pic.png" alt="Room 01 — Domestic" />
         <div class="room-info">
           <div class="num">Room 01 · Domestic</div>
-          <div class="name">Living Room</div>
           <div class="desc">Cozy, intimate, lamp-lit. The room of comfort. The first encounter, where the familiar is invited to become strange.</div>
         </div>
       </a>
       <a class="room reveal" href="#">
-        <img src="asset/r2_pic.png" alt="Room 2 — Hallway I" />
+        <img src="asset/r2_pic.png" alt="Room 02 — Transitional" />
         <div class="room-info">
           <div class="num">Room 02 · Transitional</div>
-          <div class="name">Hallway I</div>
           <div class="desc">Gallery-like; movie posters on the walls. A breath pause. Between rooms, between selves.</div>
         </div>
       </a>
       <a class="room reveal" href="#">
-        <img src="asset/r3_pic.png" alt="Room 3 — Party Room" />
+        <img src="asset/r3_pic.png" alt="Room 03 — Performative" />
         <div class="room-info">
           <div class="num">Room 03 · Performative</div>
-          <div class="name">Party Room</div>
-          <div class="desc">Yellow lights, trophy, festive lounge. Many people. Whose attention do you reach for?</div>
+          <div class="desc">Bright lights, trophy, festive lounge. Many people. Whose attention do you reach for?</div>
         </div>
       </a>
       <a class="room reveal" href="#">
-        <img src="asset/r4_pic.png" alt="Room 4 — Hallway II" />
+        <img src="asset/r4_pic.png" alt="Room 04 — Institutional" />
         <div class="room-info">
           <div class="num">Room 04 · Institutional</div>
-          <div class="name">Hallway II</div>
           <div class="desc">Locker-lined, school-like, colder. A second pause. The same corridor is no longer the same corridor.</div>
         </div>
       </a>
       <a class="room reveal" href="#">
-        <img src="asset/r5_pic.png" alt="Room 5 — Cafe-like Room" />
+        <img src="asset/r5_pic.png" alt="Room 05 — Reflective" />
         <div class="room-info">
           <div class="num">Room 05 · Reflective</div>
-          <div class="name">The Arch</div>
-          <div class="desc">A round portal arch. Two chairs. A table set for a meeting that has not yet begun. The room of waiting and of meeting.</div>
+          <div class="desc">A round portal. Two chairs. A table set for a meeting that has not yet begun. The room of waiting and of meeting.</div>
         </div>
       </a>
     </div>
@@ -1619,14 +1881,14 @@
 </section>
 
 <!-- ========== 05 · METHOD · THREE-AXIS LOG ========== -->
-<section class="method" id="method">
+<section class="method chapter" id="method">
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 05 &middot; Inside the Room</span>
+    <h2 class="cinematic-title scroll-zoom">Three Streams,<br/><em>One Timeline</em></h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">Three parallel logs — behavioral, narrative, dialogic — aligned to a shared time axis, but never forced into agreement.</p>
+  </div>
   <div class="container">
-    <div class="head">
-      <div>
-        <span class="chapter-tag">Part II · The System</span>
-        <span class="section-label">05 — Inside the Room · The Three-Axis Log</span>
-        <h2 class="section-title">Three streams,<br/><em>one timeline</em>.</h2>
-      </div>
       <div class="body-prose">
         <p>While the player navigates the space and interacts with cards and objects, three streams of data are logged in parallel — aligned to a shared time axis, but never forced into agreement.</p>
         <p>Where they converge, a pattern surfaces. Where they diverge, the discrepancy is preserved. The output is not a single label, but a map of where behavior, narrative, and dialogue pull in different directions — the texture from which the session's defense profile is read.</p>
@@ -1634,7 +1896,6 @@
           The runtime feels fast and atmospheric because the offline pipeline is slow and intentional. The thinness of the surface and the thickness of the engine are the same design decision, looked at from two sides.
         </blockquote>
       </div>
-    </div>
     <div class="streams">
       <div class="stream reveal">
         <div class="num">Stream 01 · Behavior</div>
@@ -1673,14 +1934,14 @@
 </section>
 
 <!-- ========== 06 · THE STACK ========== -->
-<section class="stack" id="stack">
+<section class="stack chapter" id="stack">
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 06 &middot; Architecture</span>
+    <h2 class="cinematic-title scroll-zoom">Classifies,<br/>but does not <em>diagnose</em>.</h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">Inside the engine, every click becomes a labeled vector. At the surface, every clinical word has been removed. The system knows the player in a particular language, and the language never reaches the player.</p>
+  </div>
   <div class="container">
-    <div class="stack-head">
-      <span class="chapter-tag">Part II · The System</span>
-      <span class="section-label">06 — The Poetic Circuit · Architecture</span>
-      <h2 class="section-title">Classifies, but does not <em>diagnose</em>.</h2>
-      <p class="lede-serif">Inside the engine, every click becomes a labeled vector. At the surface, every clinical word has been removed. The system knows the player in a particular language, and the language never reaches the player.</p>
-    </div>
     <figure class="stat-headline reveal">
       <img src="asset/Pipelinecount.png" alt="Pipeline scale: 20 Python scripts, 10 SQL migrations, 6 corpora, 28 defenses" />
       <figcaption>The runtime the player experiences ranges from two minutes at its briefest to twenty at its longest. Beneath that surface sit more than twenty Python pipeline scripts and more than ten SQL migrations. This offline infrastructure builds the corpora the game depends on — the codebook, the choice library, the poem corpus, and the letter data. The codebook was read and revised by hand. The choices were not generated; they were written by a person. The poems were not scraped; they were curated. The runtime feels fast and atmospheric because the pipeline beneath it was made slowly, and on purpose. <em>The lightness of the surface is made possible by an invisible weight — and in some sense, that invisible weight is part of the work.</em></figcaption>
@@ -1705,7 +1966,7 @@
 
     <p class="lede-serif" style="margin: 80px auto 24px; text-align: center;">Thirteen tables hold the system's memory.</p>
     <div class="schema-grid reveal">
-      <div class="schema-cell">defenses_codebook<span class="schema-note">28 defenses · DMRS hierarchy</span></div>
+      <div class="schema-cell">defenses_codebook<span class="schema-note">28-defense codebook · DMRS/Vaillant lineage</span></div>
       <div class="schema-cell">clinical_corpus_chunks<span class="schema-note">Vaillant · Cramer · DSQ-60 · DMRS-SR-30</span></div>
       <div class="schema-cell">choice_library<span class="schema-note">~200 pre-labeled choices</span></div>
       <div class="schema-cell">poems_corpus<span class="schema-note">Korean &amp; English, by category</span></div>
@@ -1723,14 +1984,14 @@
 </section>
 
 <!-- ========== 06b · THREE DESIGN COMMITMENTS ========== -->
-<section class="commitments" id="commitments">
+<section class="commitments chapter" id="commitments">
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 06b &middot; Design Ethics</span>
+    <h2 class="cinematic-title scroll-zoom">What the engine<br/><em>refuses</em>.</h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">The same techniques can produce either a diagnosis or a poem. What differs is whether the technique gets the last word.</p>
+  </div>
   <div class="container">
-    <div class="commitments-head">
-      <span class="chapter-tag">Design Ethics</span>
-      <span class="section-label">06b — Three Design Commitments</span>
-      <h2 class="section-title">What the engine <em>refuses</em>.</h2>
-      <p class="lede-serif" style="margin: 30px auto 0;">The same techniques can produce either a diagnosis or a poem. What differs is whether the technique gets the last word.</p>
-    </div>
     <div class="commitments-grid">
       <article class="commit reveal">
         <div class="num">Commitment 01</div>
@@ -1752,13 +2013,16 @@
 </section>
 
 <!-- ========== 07 · THE BLANK & THE CARD ========== -->
-<section class="cards" id="circuit">
-  <div class="container cards-head">
-    <span class="chapter-tag">Part II · The System</span>
-    <span class="section-label">07 — The Blank · The Match · The Card</span>
-    <h2 class="section-title">One reduction.<br/><em>Many returns.</em></h2>
-    <p>The player completes three blank-fill sentences as a closing ritual — <em>I often ___ . I tend to stay where ___ . I left ___ behind.</em> All three are kept; only one carries the routing. What returns is layered: a stranger's letter, a poem matched by category, an atmospheric image generated from the positive reframe of the player's primary defense, and a QR code linking to a chain of strangers. The asymmetry is the ethics. Reduction-as-routing pairs with response-as-abundance.</p>
-    <p style="font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.5; color: var(--ink-mute); max-width: 720px; margin: 28px auto 0;">Earlier prototypes layered more elements onto the talisman — the player's reply, sealing answers, mood fragments. The final form strips back to <strong style="font-weight: 400; color: var(--ink);">image, poem, and QR</strong>. The reply lives in the letter exchange; the rest stays inside the engine, never returning as a label.</p>
+<section class="cards chapter" id="circuit">
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 07 &middot; The Blank, the Match, the Card</span>
+    <h2 class="cinematic-title scroll-zoom">One Reduction.<br/><em>Many Returns.</em></h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">The asymmetry is the ethics. Reduction-as-routing pairs with response-as-abundance.</p>
+  </div>
+  <div class="container cards-head" style="padding-top: 0;">
+    <p>The player completes three blank-fill sentences as a closing ritual — drawn from a pool of ten; one example set might read <em>I often ___ . I tend to stay where ___ . I left ___ behind.</em> All three answers are stored as part of the closing ritual; only one designated routing sentence is embedded for matching. The others remain as private residue inside the session, not as labels returned to the player. What returns is layered: a stranger's letter, a poem matched by category, an atmospheric image generated from the positive reframe of the player's primary defense, and a QR code linking to a chain of strangers.</p>
+    <p style="font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.5; color: var(--ink-mute); max-width: 720px; margin: 28px auto 0;">Earlier prototypes layered more elements onto the talisman — the player's reply, sealing answers, mood fragments. The final form strips back to <strong style="font-weight: 400; color: var(--ink);">image, poem, and QR</strong>. The reply lives in the letter exchange; the rest stays inside the engine, never returning as a label. The talisman image is sensory residue, not a name — every interpretive door is left open to the player.</p>
   </div>
   <div class="cards-rail">
     <div class="card-tile reveal"><img src="asset/card1.png" alt="Talisman card 1" /></div>
@@ -1779,7 +2043,7 @@
   <div class="figure-pair reveal">
     <figure>
       <img src="asset/codebook.png" alt="The 28-item defense codebook" />
-      <figcaption>Fig. 6.1 — <em>The codebook.</em> Twenty-eight defenses, drawn from Vaillant, Cramer, the DSQ-60, and the DMRS-SR-30 — re-tagged for adaptive intelligence rather than pathology.</figcaption>
+      <figcaption>Fig. 6.1 — <em>The codebook.</em> The project's twenty-eight-defense codebook, adapted from the DMRS/Vaillant lineage — preserving the hierarchy as metadata, not as a moral ladder. The DMRS-SR-30 self-report variant (Di Giuseppe et al., 2020) splits <em>idealization</em> and <em>devaluation</em> into self/other pairs to reach thirty items; this codebook collapses them back to twenty-eight for tagging tractability and reads the SR-30 corpus as operational anchors rather than as a strict schema.</figcaption>
     </figure>
     <figure>
       <img src="asset/matchflow.png" alt="Match flow — from blank-fill to letter, poem, card" />
@@ -1789,7 +2053,7 @@
 
   <!-- Vaillant 4 levels -->
   <div class="vaillant reveal">
-    <p class="lede-serif" style="text-align: center; margin: 0 auto 30px;">The twenty-eight defenses are organized by the <em>DMRS hierarchy</em> (Perry, 1990; Di Giuseppe &amp; Perry, 2014) — three categories, seven levels. Preserved as meta-organization. Never returned as a moral ladder.</p>
+    <p class="lede-serif" style="text-align: center; margin: 0 auto 30px;">The project's twenty-eight-defense codebook is organized by the <em>DMRS hierarchy</em> (Perry, 1990; Di Giuseppe &amp; Perry, 2014) — three categories, seven levels. Preserved as meta-organization. Never returned as a moral ladder.</p>
     <table>
       <tbody>
         <tr><td>Mature · High Adaptive</td><td>Affiliation · Altruism · Anticipation · Humor · Self-Assertion · Self-Observation · Sublimation · Suppression</td></tr>
@@ -1848,11 +2112,10 @@
         <img src="asset/virtualcommunity_card.png" alt="A letter from a stranger — the Infinity Wall" />
       </div>
       <div class="body-prose">
-        <span class="chapter-tag">Part II · The System</span>
-        <span class="section-label">08 — A Stranger's Hand · The Infinity Wall</span>
+        <span class="mark gold" style="margin-bottom: 18px;">Chapter N&deg; 08 &middot; The Infinity Wall</span>
         <h2 class="section-title">Witnessed by someone you will <em>never meet</em>.</h2>
-        <p>What the player receives is not generated text. It is a letter — already written, in human hand, by another person. Either by one of the seed authors, or by a previous player who chose to share their reply.</p>
-        <p>The letter arrives with three companions: a tag drawn from the codebook (<em>creating quiet space between feeling and action</em>), a short framing message, and a card image from the oracle deck. A QR code links to a unique letter URL the player can return to, share, or pass on.</p>
+        <p>The letter the player receives is not generated text — it is already written, in human hand, by another person. Either by one of the seed authors, or by a previous player who chose to share their reply.</p>
+        <p>The letter arrives with three companions: a poetic orientation phrase (<em>creating quiet space between feeling and action</em>), a short framing message, and a card image from the oracle deck. A QR code links to a unique letter URL the player can return to, share, or pass on.</p>
         <p>The community is not a forum. It has no profiles, no follows, no comments, no engagement metrics. Structurally, it is closer to a postal system than a social network — a system in which letters move from one address to another, with no return path, and no public broadcast. The lineage is older than the internet:</p>
         <p><strong>Postcrossing</strong> — asymmetric postcard exchange. The person you write to is never the person who writes to you.<br/><strong>The Kula Ring</strong> — Trobriand circulation of valuable objects through a network of islands. The objects are never owned; they are held briefly, then passed on.<br/><strong>TimeBanking</strong> — Edgar Cahn's mutual-aid hours. My hour is not worth less than yours.</p>
         <blockquote>
@@ -1869,14 +2132,14 @@
 </section>
 
 <!-- ========== 09 · META-RECOGNITION (Four-stage spiral) ========== -->
-<section class="spiral" id="meta">
+<section class="spiral chapter" id="meta">
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 09 &middot; Meta-Recognition</span>
+    <h2 class="cinematic-title scroll-zoom">A Spiral,<br/><em>Not a Staircase</em></h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">The third phase happens after the player closes the letter, holds the card, and goes back into their life. The hope is not that the game has changed them — but that it has given them an angle from which to notice something they would otherwise have walked past.</p>
+  </div>
   <div class="container">
-    <div class="spiral-head">
-      <span class="chapter-tag">Part II · The System</span>
-      <span class="section-label">09 — Phase 03 · Meta-Recognition</span>
-      <h2 class="section-title">A spiral, <em>not a staircase</em>.</h2>
-      <p class="lede-serif">The third phase happens after the player closes the letter, holds the card, and goes back into their life. The hope is not that the game has changed them — but that the game has given them an angle from which to notice something they would otherwise have walked past.</p>
-    </div>
     <div class="stages">
       <div class="stage reveal">
         <div class="stage-num">Stage 01</div>
@@ -1903,14 +2166,14 @@
 </section>
 
 <!-- ========== 09b · POP-UP OPPORTUNITIES ========== -->
-<section class="popup" id="popup">
+<section class="popup chapter" id="popup">
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 09b &middot; Pop-Up Opportunities</span>
+    <h2 class="cinematic-title scroll-zoom">A Room that<br/><em>Leaves the Screen</em></h2>
+    <hr class="hairline long" />
+    <p class="chapter-lede">The White Room is being staged as a series of pop-up exhibitions — small physical rooms in galleries, schools, libraries, and public spaces — so the moment of being witnessed by a stranger can also become a moment of standing in a room with one.</p>
+  </div>
   <div class="container">
-    <div class="popup-head">
-      <span class="chapter-tag">Part III · Reflection</span>
-      <span class="section-label">09b — Pop-Up Opportunities</span>
-      <h2 class="section-title">A room that <em>leaves the screen</em>.</h2>
-      <p class="lede-serif" style="margin: 30px auto 0;">The White Room is being staged as a series of pop-up exhibitions — small physical rooms set up in galleries, schools, libraries, and public spaces — so that the moment of being witnessed by a stranger can also become a moment of standing in a room with one.</p>
-    </div>
 
     <div class="popup-media-row reveal">
       <figure class="popup-media">
@@ -1941,11 +2204,13 @@
 </section>
 
 <!-- ========== 10 · CLOSING ========== -->
-<section class="hope" id="closing">
-  <div class="container">
-    <span class="chapter-tag">Part III · Reflection</span>
-    <span class="section-label">10 — Closing</span>
-    <h2 class="section-title">I do not believe this project<br/><em>saves anyone</em>.</h2>
+<section class="hope chapter" id="closing">
+  <div class="chapter-opener reveal">
+    <span class="mark gold">Chapter N&deg; 10 &middot; Closing</span>
+    <h2 class="cinematic-title scroll-zoom">I do not believe<br/>this project <em>saves</em> anyone.</h2>
+    <hr class="hairline long" />
+  </div>
+  <div class="container" style="padding-top: 0;">
     <div class="lines">
       <p>We are classified, all of us, every day, by systems that operate without our full knowing. The challenge is not to refuse the classification — refusal is rarely available — but to find inside the classification a small space in which something else can happen.</p>
       <p>A space in which a stranger can write to us, in language, about a thing we did not realize was shared. A space in which our reply can travel onward, addressed not to anyone in particular, available to whoever the system finds next. A space in which an image of our pattern's adaptive face is given back to us — not as a name, but as a small atmospheric thing we can carry.</p>
